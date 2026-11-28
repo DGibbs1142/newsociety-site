@@ -781,13 +781,21 @@ function newsletterMessage_(email, audience) {
                    : 'You signed up at newsociety.netlify.app.';
   // Each block's "page" is the pillar page that carries its story.
   const linkFor = function (b) { return b.page ? site + '/' + b.page : site; };
+  // Pass it on: every issue asks readers to forward it. The mailto button
+  // opens a ready-made email with the signup link, for phones where
+  // "forward" is buried in a menu.
+  const PASS_IT_ON = 'Know someone who’d like this?';
+  const signupUrl = site + '/newsletter.html';
+  const shareMail = 'mailto:?subject=' + encodeURIComponent('The Week in Culture, from NewSociety') +
+    '&body=' + encodeURIComponent('I think you’d like this: one email every Sunday with the handful of culture stories that actually mattered. Sign up here: ' + signupUrl);
 
   const lines = ['NewSociety · The Week in Culture', 'Issue ' + num + ' · ' + issue.dateline, '', issue.intro, ''];
   issue.blocks.forEach(function (b) {
     lines.push(b.tag.toUpperCase(), b.head, b.body, 'Read it: ' + linkFor(b), '');
   });
   lines.push('NewSociety Live', liveText, site + '/live.html', '', issue.closer, '',
-    'Instagram ' + SOCIALS[0][2], 'TikTok ' + SOCIALS[1][2], 'X ' + SOCIALS[2][2], '',
+    PASS_IT_ON, 'Forward this email, or send them here to sign up: ' + signupUrl, '',
+    'Instagram ' + SOCIALS[0][2], 'TikTok ' + SOCIALS[1][2], 'X ' + SOCIALS[2][2], 'YouTube ' + SOCIALS[3][2], '',
     why + ' Reply to this email to be taken off the list.');
 
   const esc = function (v) {
@@ -823,11 +831,14 @@ function newsletterMessage_(email, audience) {
     '<p style="margin:0 0 16px;font-size:15px;line-height:1.6;color:' + TEXT + ';">' + esc(liveText) + '</p>' +
     '<a href="' + site + '/live.html" style="display:inline-block;background:#6e56ff;color:#ffffff;text-decoration:none;font:13px Menlo,monospace;letter-spacing:.06em;text-transform:uppercase;padding:13px 22px;">' + esc(liveButton) + '</a></td></tr>' +
     '<tr><td style="padding:0 0 26px;"><p style="margin:0;font-size:15px;line-height:1.6;color:' + TEXT + ';">' + esc(issue.closer) + '</p></td></tr>' +
+    '<tr><td style="padding:0 0 28px;"><p style="margin:0 0 12px;font-size:15px;line-height:1.6;color:' + TEXT + ';"><strong>' + esc(PASS_IT_ON) + '</strong> Forward this email, or send them the signup link.</p>' +
+    '<a href="' + shareMail + '" style="display:inline-block;border:1px solid #6e56ff;color:#ffffff;text-decoration:none;font:13px Menlo,monospace;letter-spacing:.06em;text-transform:uppercase;padding:12px 20px;">Send it to a friend →</a></td></tr>' +
     '<tr><td style="padding:18px 0 0;border-top:1px solid ' + LINE + ';">' +
     '<p style="margin:0 0 10px;font:12px/1.6 Menlo,monospace;color:' + TEXT + ';">' +
     '<a href="' + SOCIALS[0][2] + '" style="color:' + TEXT + ';text-decoration:underline;">Instagram</a> · ' +
     '<a href="' + SOCIALS[1][2] + '" style="color:' + TEXT + ';text-decoration:underline;">TikTok</a> · ' +
     '<a href="' + SOCIALS[2][2] + '" style="color:' + TEXT + ';text-decoration:underline;">X</a> · ' +
+    '<a href="' + SOCIALS[3][2] + '" style="color:' + TEXT + ';text-decoration:underline;">YouTube</a> · ' +
     '<a href="' + site + '" style="color:' + TEXT + ';text-decoration:underline;">newsociety.netlify.app</a></p>' +
     '<p style="margin:0;font-size:12px;line-height:1.5;color:' + TEXT + ';">' + esc(why) + ' Reply to this email to be taken off the list.</p>' +
     '</td></tr></table></div></td></tr></table></body></html>';
