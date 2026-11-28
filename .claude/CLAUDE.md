@@ -54,9 +54,13 @@ Owner: Daniel. Live site: https://newsociety.netlify.app (Netlify site id
   `python3 integrations/google-sheets/add-issue.py .`
 - Issue 09 social kit (#64): cards + Reels in `social/issue-09/`, captions in
   `integrations/social/issue-09-captions.md`. Post only AFTER Issue 09 sends.
-  Sports and Fashion were remade Nov 27 (Bears, Fashion Awards); skip Pop culture.
-  Post Fashion by MONDAY MORNING Nov 30 (the awards are that night); plan is in
-  the captions file. Instagram posting by
+  Revised Nov 28 from the Instagram numbers: post only Fashion (Mon Nov 30
+  morning) and Anime (Wed, a moving Reel). Sports, Music, Pop culture are
+  skipped. Scheduled tasks do the posting; plan is in the captions file.
+- Instagram lessons (Oct 29-Nov 28, 54 posts): Reels reach ~100-115 accounts,
+  photos/carousels ~2. Same-day news Reels with a question do best (130-150
+  views, 60-70% skip); static card-zoom Reels lose 83-94% in 3 seconds. Make
+  card Reels move: hook on frame one, facts animating in. Instagram posting by
   URL works from raw.githubusercontent.com (main). Check recent media first so
   nothing posts twice.
 - Issue 08 (Wed Nov 18) was drafted (#51), archived (#52) and deployed the same

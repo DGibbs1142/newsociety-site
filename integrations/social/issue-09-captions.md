@@ -4,11 +4,15 @@ UPDATED Nov 27 (merged issue, sends Sun Nov 29). Sports and Fashion now have NEW
 cards (Bears comeback, Fashion Awards). Skip Pop culture: its $21M previews line is
 stale, and another session posted the $120M opening on Nov 23.
 
-POSTING PLAN (after the email sends Sunday):
-- Sun evening: Sports (Bears)
+POSTING PLAN (revised Nov 28 after the Instagram numbers):
+- Sun: no Reel (another session already posted the Bears 39-35 Reel on Nov 26)
 - Mon MORNING, before the ceremony: Fashion (The Fashion Awards are Mon Nov 30)
-- Tue: Music (CMAs)
-- Wed: Anime (Witch on the Holy Night)
+- Wed: Anime (Witch on the Holy Night), rebuilt as a MOVING Reel: hook on the
+  first frame, facts animating in one by one (`integrations/social/witch-reel-make.js`)
+- Music (CMAs): DROPPED. Two weeks old by then, and both earlier CMA posts got
+  about 5 views.
+- Why: static card-zoom Reels lose 83-94% of viewers in the first 3 seconds;
+  same-day news Reels lose 60-70%.
 
 Post AFTER Issue 09 sends (Sunday Nov 29). Every fact below is from the
 checked list at the top of `integrations/google-sheets/issue-09-draft.js`.
@@ -17,7 +21,7 @@ a silent track). For posting by URL, use
 `https://raw.githubusercontent.com/DGibbs1142/newsociety-site/main/social/issue-09/<file>`.
 Order and timing: see the posting plan above.
 
-## Music: newsociety-music
+## Music: newsociety-music (DROPPED Nov 28)
 Six trophies. 🏆
 
 Ella Langley won her first CMA Entertainer of the Year on November 18 and left Nashville with six awards: Entertainer, Female Vocalist, Album of the Year for “Dandelion”, and Single, Song and Music Video for “Choosin’ Texas”.
@@ -26,7 +30,7 @@ Did the right artist win? 👇
 
 #CMAawards #EllaLangley #CountryMusic #NewSociety
 
-## Sports: newsociety-sports (NEW Nov 27)
+## Sports: newsociety-sports (SKIP: duplicate of the Nov 26 Bears Reel)
 Stolen in Detroit. 🦃🏈
 
 Down 11 in the fourth quarter, the Bears came back to beat the Lions 39-35 on Thanksgiving. Caleb Williams found Rome Odunze from six yards out with three seconds left, Jahmyr Gibbs ran for three touchdowns in a loss, and Chicago is 9-2 and alone atop the NFC North.
@@ -44,10 +48,10 @@ Book first or movie first? 👇
 
 #HungerGames #SunriseOnTheReaping #Haymitch #NewSociety
 
-## Anime: newsociety-anime
-Witch on the Holy Night is finally in theaters. ✨
+## Anime: newsociety-anime (MOVING Reel, rebuilt Nov 28)
+Witch on the Holy Night just opened, and a sequel is already coming. ✨
 
-ufotable’s film of TYPE-MOON’s visual novel opened in Japan on Nov 20. The U.S. and Canada get it Jan 29 through Crunchyroll and Sony.
+ufotable’s film of TYPE-MOON’s visual novel opened in theaters in Japan on Nov 20, and a post-credits scene confirmed a second film, with no date yet. The U.S. and Canada get the first one Jan 29 through Crunchyroll and Sony.
 
 Seeing it in theaters? 👇
 
