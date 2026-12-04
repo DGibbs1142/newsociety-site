@@ -72,6 +72,11 @@ Owner: Daniel. Live site: https://newsociety.netlify.app (Netlify site id
 - Daniel chose to keep the homepage as the front page and point social bios at
   `/links` (TikTok and X now; Instagram needs a custom domain first).
 
+- Issue 09 REWRITTEN Dec 3 for Sun Dec 6 (PR "Issue 09 for Sunday, December 6"): the Nov 29 version never sent
+  (Newsletter tab only has an "Issue 06 sent" stamp), so the number stays 9 with fresh content.
+  `issue-09-draft.js` is the stale Nov 29 text; don't archive from it. Code.gs needs Daniel to
+  authorize the new scopes (run previewNewsletter, Allow) BEFORE a new web-app deployment version.
+
 ## Things to know
 - Analytics: the Cloudflare Web Analytics beacon is on every page. Private
   dashboard: dash.cloudflare.com → Analytics & Logs → Web Analytics. Netlify
