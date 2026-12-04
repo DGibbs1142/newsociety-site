@@ -614,34 +614,34 @@ function welcomeMessage_(email) {
 // same issue twice.
 const NEWSLETTER_ISSUE = {
   number: 9,
-  dateline: 'Sunday, November 29, 2026',
-  subject: 'The Week in Culture — Haymitch’s $120 million weekend, Ella Langley’s six CMAs, and the Bears steal Thanksgiving',
-  intro: 'We missed a couple of Sundays, so this one catches you up: the biggest weekend of the year at the movies, the biggest night of the year in country, and a Thanksgiving comeback in Detroit.',
+  dateline: 'Sunday, December 6, 2026',
+  subject: 'The Week in Culture — Selection Sunday, Chanel’s big night in London, and 30 weeks of “Choosin’ Texas”',
+  intro: 'We went quiet for a few Sundays, so this one catches you up: the College Football Playoff field drops today, fashion handed out its biggest awards, the year-end charts are in, and New York’s parade turned 100 two days late.',
   blocks: [
     {
-      tag: 'Pop culture', page: 'pop-culture.html', color: '#e3a34b',
-      head: 'Haymitch’s Games opened to $120 million.',
-      body: 'The Hunger Games: Sunrise on the Reaping, with Joseph Zada as a teenage Haymitch Abernathy, made about $120 million in the U.S. and Canada and $225 million worldwide in its first weekend, after $21 million in Thursday previews alone. It was still leading on Thanksgiving eve, ahead of two newcomers: Disney’s original Hexed, which opened to $7.6 million and an A- CinemaScore, and Universal’s Focker In-Law at $5.3 million.'
-    },
-    {
-      tag: 'Music', page: 'music.html', color: '#5aa0e8',
-      head: 'Ella Langley won six CMAs, and Christmas still can’t knock her off No. 1.',
-      body: 'At the CMA Awards, Langley won her first Entertainer of the Year and left with six awards: Entertainer, Female Vocalist, Album of the Year for “Dandelion”, and Single, Song and Music Video for “Choosin’ Texas”. A week later the Christmas songs arrived on the Hot 100, Wham!’s “Last Christmas” straight into the top five, and “Choosin’ Texas” held No. 1 anyway, for a 29th week. Mariah Carey, whose record it broke, usually climbs all December. The rematch is coming.'
-    },
-    {
       tag: 'Sports', page: 'sports.html', color: '#4fb3a9',
-      head: 'The Bears stole Thanksgiving in Detroit.',
-      body: 'Down 11 in the fourth quarter at Ford Field, Chicago came back to win 39-35. Caleb Williams hit Rome Odunze for a long touchdown to get close, then drove 13 plays in the final 2:14 and found Odunze again from six yards out with three seconds left. Jahmyr Gibbs ran for three touchdowns and still lost. The Bears are 9-2 and alone in first in the NFC North, and they took it from the team that was chasing them.'
-    },
-    {
-      tag: 'Anime', page: 'anime.html', color: '#e0679a',
-      head: 'Witch on the Holy Night made it to the big screen, and a sequel is already coming.',
-      body: 'The film of TYPE-MOON’s visual novel, animated by ufotable, the studio behind Demon Slayer’s anime, opened in Japan on November 20. Days later a post-credits scene confirmed a second film, and the official account says it is in production, with no date yet. TYPE-MOON also made Fate, so this is a fan-favourite studio adapting a fan-favourite story. The U.S. and Canada get the first film on January 29.'
+      head: 'Selection Sunday: the 12-team field drops at noon.',
+      body: 'The committee reveals the College Football Playoff bracket today from noon to 3 p.m. ET on ESPN. Going into the conference title games, its top five was Georgia (11-1), Utah (12-0, the only unbeaten team in that group), Texas (10-2), Notre Dame (11-1) and Tennessee (10-2). UCLA fell from No. 9 to No. 14 and played No. 11 Indiana for the Big Ten title on Saturday. Closer to home, the Knicks are in a funk: six straight wins, then four straight losses, the last 114-103 at a Milwaukee team that is 5-18.'
     },
     {
       tag: 'Fashion', page: 'fashion.html', color: '#b58cff',
-      head: 'The Fashion Awards are Monday in London.',
-      body: 'The British Fashion Council’s Fashion Awards take over the Royal Albert Hall on Monday, November 30, with Ncuti Gatwa hosting. The night doubles as the big fundraiser for the BFC Foundation. It closes an autumn of designer moves, including Martine Rose becoming the first woman to lead Balenciaga, so expect the speeches to be about what comes next. The winners land after this does.'
+      head: 'Chanel’s Matthieu Blazy is Designer of the Year.',
+      body: 'At the Fashion Awards at London’s Royal Albert Hall on Monday, hosted by Ncuti Gatwa, Blazy took the top prize for his work at Chanel. Louise Trotter won British Womenswear Designer of the Year for Bottega Veneta, Simone Rocha won British Menswear Designer of the Year, Conner Ives took the Vanguard award and Awar Odhiang was named Model of the Year. Yohji Yamamoto received the Outstanding Achievement award, and George Michael was honoured with a posthumous Special Recognition award, accepted by Kate Moss.'
+    },
+    {
+      tag: 'Music', page: 'music.html', color: '#5aa0e8',
+      head: '“Choosin’ Texas” is the song of the year, officially.',
+      body: 'Billboard’s year-end charts are out, and Ella Langley’s “Choosin’ Texas” is the No. 1 Hot 100 song of 2026. It also topped Apple Music’s global songs chart for the year, and this week it logged a 30th week at No. 1 on the Hot 100. Taylor Swift was Billboard’s Top Artist for a record fifth time, and Morgan Wallen’s “I’m the Problem” was the year’s top album.'
+    },
+    {
+      tag: 'Anime', page: 'anime.html', color: '#e0679a',
+      head: 'Black Clover is back, and it is landing.',
+      body: 'Season 2 premiered on October 3, five years after the first series wrapped at 170 episodes, with a new director, Ayataka Tanemura, taking over from Tatsuya Yoshihara at Studio Pierrot. Episode 3 hit a 9.6 on IMDb and topped an early-fall ranking of the season’s best-rated episodes, and new episodes are streaming on Crunchyroll. Our anime debate this week: is it the anime of the fall, or does Overgeared take it?'
+    },
+    {
+      tag: 'Pop culture', page: 'pop-culture.html', color: '#e3a34b',
+      head: 'The Macy’s parade turned 100, two days late.',
+      body: 'A nor’easter pushed the 100th Macy’s Thanksgiving Day Parade from Thursday to Saturday, the first postponement in its history. When it stepped off on Central Park West it brought a record 100 inflatables, including seven new balloons such as Bluey, Hello Kitty and Underdog, with RAYE kicking things off. Worth the wait.'
     }
   ],
   live: 'Launch party incoming. The date and venue are almost locked, and this list hears first.',
