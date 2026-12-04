@@ -52,6 +52,8 @@ Owner: Daniel. Live site: https://newsociety.netlify.app (Netlify site id
   Issue 08 stays on the site as web-only. Since Nov 27 Code.gs itself holds
   Issue 09 (Daniel pastes the whole file into Apps Script). After 09 SENDS:
   `python3 integrations/google-sheets/add-issue.py .`
+- Issue 09 social kit is RETIRED (Dec 4): it matched the never-sent Nov 29 issue. Only the
+  moving Witch on the Holy Night Reel was posted (Dec 4, reel/Dgg0jBYR19a). Old notes follow.
 - Issue 09 social kit (#64): cards + Reels in `social/issue-09/`, captions in
   `integrations/social/issue-09-captions.md`. Post only AFTER Issue 09 sends.
   Revised Nov 28 from the Instagram numbers: post only Fashion (Mon Nov 30
