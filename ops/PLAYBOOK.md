@@ -1,0 +1,56 @@
+# NewSociety playbook additions (Danny approved Nov 27)
+
+## 1. Results cards (close the loop)
+- THRESHOLD (Nov 27, Danny approved): only post a results card when the debate(s) it covers have 10+ real votes combined. Below that, skip the card and just reply under the vote comment to the people who did vote (e.g. 'You called it 🐻'). Log the counts in data/hq/insights.
+- Every debate gets a results card the NEXT day (midday round), or tonight 6:13 for Thursday's Bears + Knicks votes.
+- Tally real votes only: YouTube comments, TikTok comments, IG poll results (Business Suite / reel insights) and IG comments, X replies. Ignore our own comments.
+- Card via anim.cjs: label "RESULTS · <SERIES> #N", headline "You voted:<br><em><winner> takes it.</em>", one row per option: [option, "<n> votes across TikTok, IG, YouTube", "<pct>%"]. If total votes < 20, show the raw counts as the value ("3 VOTES") instead of %, never inflate. q: "Agree? Tonight's debate drops at 6 👇" (or the next real post time). foot: the original debate title.
+- Post to TikTok (Studio) + YouTube Short (Cop or Drop/Sports/Anime playlist to match) + IG Story if Business Suite allows it (else skip IG). Not an extra X post.
+- Also reply under our pinned/first vote comment on the original post: "Results: <winner> <n>–<n>. Thanks for voting 🗳️"
+- Multiple debates the same day → one combined results card (one row per debate: debate name, winner, value).
+
+## 2. Series numbering (feels like a show)
+Current counters (increment after each post):
+- Nightly Debate: #1 = Knicks–Heat (posted Nov 28 AM). #2 = Macy's 100th parade (Nov 28 ~10:50 AM, Bluey vs Hello Kitty). #3 = CFP rankings Dec 1 (IG Reel via Windsor Thu Dec 3 ~8:15 AM; Giants/Jets Sun finals never posted, Chrome was down). #4 = Knicks skid (Dec 3). #5 = Chiefs 17 Rams 10 TNF (posted Fri Dec 4 ~7:30 AM, all 4 platforms). Next = #6.
+- FALLBACK when Chrome is down: IG posts/comments work through Windsor (connector instagram, account 17841445215625868): host the mp4 on the repo's `social-media` branch (raw.githubusercontent.com URL), then create_video_post + create_comment. No poll or music that way. Sports finals, CFP, pop culture nightly.
+- Cop or Drop: #1 = Bred 4s (Nov 27). Next = #2.
+- Anime Debate: #1 = Rock Lee (Nov 27). #2 = Black Clover vs Overgeared, "anime of the fall?" (Nov 29 ~12 PM, Danny asked). Next = #3.
+- Tunnel Fit: Monday Nov 30 = #1.
+- Results cards reuse the debate's number.
+Usage: card label starts with "<SERIES> #N · ..." (e.g. "NIGHTLY DEBATE #1 · NBA · KNICKS"). TikTok/IG caption starts "<Series> #N:". YouTube title ends "| <Series> #N #Shorts" when it fits under 100 chars; always first line of description. Log the number in the tracker Post column.
+
+## 3. First-comment push on big posts
+- Goal: our comment is in the first handful on big posts so it's what people see.
+- Best windows: right after NY/NJ finals (team + @bleacherreport/@nba/@houseofhighlights/@nfl post finals within minutes), and drop-time posts (@sneakernews, @crunchyroll).
+- In fast-final runs: as soon as the game is final, FIRST leave 1–2 IG comments on the team's / B/R's final-score post if it's under 15 min old, THEN build our post.
+- In the midday round: refresh the big pages and prefer posts under 15 minutes old.
+- TARGETING (Dec 3 result): prefer posts with FEWER than ~20 comments. Variety (6 comments) got us 41 likes and Billboard (0 comments, first) 9 likes + a reply; giant posts (NFL, Crunchyroll) got 0. Agree-with-the-take or quote-the-caption lines worked best.
+- Still fact-safe and match the post's wording. Witty, not bait: no insults, no engagement-bait spam (gets hidden/reported). Cap stays ~3 IG comments per round so IG doesn't rate-limit the account.
+
+## 4. Voice hook — ON HOLD (Danny, Nov 27 2pm): NO AI voiceovers. Danny will record his own later. Do not run voice.sh.
+## 4b. Music vibe (Danny, Nov 27): the Blue Bird (Ikimonogakari) track on the Rock Lee IG Reel is "the exact vibe" BECAUSE it matches the pillar (Danny: "blue bird and rock lee go together"). Rule: the song must belong to the post's world, the same way. Anime → that show's iconic opening (Naruto → Blue Bird, etc.) or another famous anime OP; NBA/NFL/NY-NJ sports → a NY/stadium anthem or the hip-hop that team's fans know (e.g. Knicks → NY rap classic); sneakers/fashion → hip-hop tied to the drop/culture; music posts → the artist's own song; pop culture/movies → the film/show's theme. Never a random trending track that doesn't fit. On IG Reels pick a fitting popular track from the Business Suite audio search every time. TikTok Studio web and YouTube Studio can't add licensed songs; never bake copyrighted songs into the mp4 ourselves.
+## (old voice notes, kept for when Danny records his own)
+- Every new debate post and results card: after rendering with anim.cjs, run `./voice.sh <render>.mp4 "<hook line>" <render>-v.mp4` in this folder and post the -v.mp4 everywhere (TikTok, IG Reel, YouTube).
+- Hook line: casual, spoken, ≤ ~4 s, with a pause. Pattern: "Alright, <fans>... settle this one. <topic>. Which is it?" e.g. "Alright, Knicks fans... settle this one. Real deal or soft schedule?" Facts in the hook must match the card exactly; no numbers unless verified.
+- TikTok: turn on the "AI-generated content" toggle (in "Show more" settings) for voiced posts.
+- IG Reel: keep the music track low under the voice if Business Suite offers a volume slider; if not, skip music on voiced reels.
+
+## 5. Handles (Nov 27): @TheNewSocietyHQ on TikTok, IG, X, YouTube (old @newsociety22/@newsociety1142/@NewSociety1142/@NewSociety11 are gone). TikTok username locked until ~Dec 27.
+
+## 6. Tracker = NewSociety HQ dashboard (Nov 27). The old Claude Sheets tracker is retired (kept as an archive, don't write to it).
+Write rows with the ArtifactData tool, url https://claude.ai/artifact/U55DU2oGtcK3xYrzuKyEEJ (read the doc first and pass if_version when updating an existing one):
+- data/hq/growth — doc_id = YYYY-MM-DD (one per day, midday round): {date:"YYYY-MM-DD", tiktok, ig, x, yt (followers/subscribers), ttViews (TikTok 7-day video views), ttProfile (TikTok 7-day profile views), ytViews (YouTube 7-day views)}. Numbers only; null if not checked. Never guess.
+- data/hq/posts — doc_id = YYYY-MM-DD-NN (posted date + 2-digit sequence, next free): {post (short title, include series # e.g. "Nightly Debate #1: Knicks–Heat"), posted:"YYYY-MM-DD", views, likes (TikTok), status: one of Climbing|Steady|Flat|Stuck|In review, notes (platforms, time, poll, X used or not)}. Update views/likes on recent posts in the midday round.
+- data/hq/wins — doc_id = YYYY-MM-DD-NN: {date, platform, account, pillar, comment (gist), tone} for our comments that took off (note "first-comment push" in tone if so).
+- data/hq/insights — doc_id = YYYY-MM-DD-NN: {date, platform, finding, action}.
+Site signups and deploy status load live from Netlify on the dashboard; nothing to write.
+
+## 7. Website "Tonight's debate" (PR #71, live once Danny merges + deploys)
+After every new debate post AND every results card, update debates.json on the `debates` branch of DGibbs1142/newsociety-site (clone at /home/claude/newsociety-site; `git fetch origin debates && git checkout debates`, edit, commit with the session attribution lines, `git push origin debates`). Never touch main for this and never deploy for it.
+- latest = {series:"Nightly Debate #N", pillar, title, question, vote:"Drop a 🔥 or 🧊 in the comments", posted:"YYYY-MM-DD", links:{tiktok, instagram, youtube, x}} with the real post URLs (https only).
+- results = newest first, max 5: {series, title, summary:"Bears 4–1"} — same honest raw counts as the results card.
+
+## 8. X daily post: decide at POSTING time, by the date it actually goes out (ET). A prompt that says "skip X" was written for a specific day; if the post slips past midnight, check whether that new day's one X post is still unused and use it.
+
+## 9. Question-first hook (Danny approved Dec 3, from the weekly review)
+anim.cjs now opens every card with the debate question in huge type for ~1.2s (label above it), then the usual card plays (video is ~9.2s). It defaults to q's text up to the first "?"; set cfg.hook to a custom short line (≤ ~4 words reads best, e.g. "WHO WINS IT ALL?") or hook:false to turn it off (use false for results cards if the question reads oddly). Old template saved as anim.v1.cjs. Goal: cut the 59-82% three-second skip rate; compare skip rate and avg watch in next Sunday's review. IG cover: thumb_offset ~7500 (final card), not the hook frame.
