@@ -1,0 +1,8 @@
+# render byproducts from ops/anim.cjs
+node_modules/
+*/frames/
+*/_anim.html
+*/hook.png
+*/end.png
+*/preview.png
+*/tt-final.png
