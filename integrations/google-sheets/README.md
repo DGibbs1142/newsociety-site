@@ -66,3 +66,22 @@ changes to those are kept on every rebuild.
   Google service (for example `UrlFetchApp`), run any function once to
   re-authorize, then Deploy → Manage deployments → edit → New version, or the
   web app keeps running the old code.
+
+## Sunday autopilot (since Dec 6, 2026)
+
+Apps Script reads each week's issue from GitHub
+(`integrations/google-sheets/next-issue.json` on main), and a weekly trigger
+sends it every **Sunday around 10 AM Eastern**. Nobody re-pastes `Code.gs` or
+runs anything by hand.
+
+- **One-time setup (Daniel):** paste this `Code.gs` into Apps Script once more,
+  choose `installSundaySend` in the function dropdown, click Run, and Allow.
+  Running it again replaces the trigger rather than adding a second.
+- **Each week (Claude):** write the issue in `Code.gs` (or a draft), run
+  `python3 integrations/google-sheets/set-next-issue.py [draft.js]` to refresh
+  `next-issue.json`, open a PR, and get it merged **before Sunday 10 AM ET**.
+  The dateline must be that Sunday ("Sunday, December 13, 2026").
+- **Sunday:** `sundaySend()` sends only if the issue is dated today, skips anyone
+  already stamped for it, and emails the owner either "Issue NN sent to N" or
+  "no newsletter sent today". Then archive with `add-issue.py` and deploy.
+- `previewNewsletter()` still works any time for a test copy, but it is optional.

@@ -25,6 +25,11 @@ Owner: Daniel. Live site: https://newsociety.netlify.app (Netlify site id
   precaches only the app shell and caches the rest as visitors browse.
 
 ## Newsletter (The Week in Culture, every Sunday)
+- SUNDAY AUTOPILOT (PR "Sunday autopilot", Dec 6): Apps Script reads the issue from
+  `integrations/google-sheets/next-issue.json` on GitHub main and a weekly trigger runs
+  `sundaySend()` Sundays ~10 AM ET (only if the dateline is that day; emails Daniel the
+  result). Weekly job: write the issue, `set-next-issue.py`, PR merged before Sunday 10 AM.
+  Daniel must paste Code.gs once more and run `installSundaySend` once. Details: README.
 - Written and sent from Google Apps Script: `integrations/google-sheets/Code.gs`
   (`NEWSLETTER_ISSUE`, then `previewNewsletter()` / `sendNewsletter()`).
 - After an issue SENDS (never before): `python3 integrations/google-sheets/add-issue.py .`
