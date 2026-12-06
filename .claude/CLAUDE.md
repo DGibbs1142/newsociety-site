@@ -26,8 +26,8 @@ Owner: Daniel. Live site: https://newsociety.netlify.app (Netlify site id
 
 ## Newsletter (The Week in Culture, every Sunday)
 - SUNDAY AUTOPILOT (PR "Sunday autopilot", Dec 6): Apps Script reads the issue from
-  `integrations/google-sheets/next-issue.json` on GitHub main and a weekly trigger runs
-  `sundaySend()` Sundays ~10 AM ET (only if the dateline is that day; emails Daniel the
+  `integrations/google-sheets/next-issue.json` on GitHub main and a DAILY 10 AM ET trigger runs
+  `sundaySend()` (sends only if the dateline is that day, any weekday; emails Daniel the
   result). Weekly job: write the issue, `set-next-issue.py`, PR merged before Sunday 10 AM.
   Daniel must paste Code.gs once more and run `installSundaySend` once. Details: README.
 - Written and sent from Google Apps Script: `integrations/google-sheets/Code.gs`
@@ -81,8 +81,12 @@ Owner: Daniel. Live site: https://newsociety.netlify.app (Netlify site id
 - Daniel chose to keep the homepage as the front page and point social bios at
   `/links` (TikTok and X now; Instagram needs a custom domain first).
 
-- Issue 09 SENT Sun Dec 6 (Daniel ran previewNewsletter, authorized the new scopes, then
-  sendNewsletter + sendNewsletterToRsvps) and was archived the same day. Next: Issue 10.
+- Issue 09 did NOT actually send on Dec 6 (Daniel checked); it was archived on the site
+  the same day anyway. Plan agreed Dec 6: Daniel pastes the autopilot Code.gs and runs
+  sundaySend() the same day to send 09 (it emails him "sent to N" or he sends a screenshot
+  of the error), then installSundaySend(). Issue 10 = WEDNESDAY Dec 9 (short midweek
+  catch-up), Issue 11 = Sunday Dec 13, then weekly. Each must be on GitHub main
+  (set-next-issue.py) before 10 AM ET on its day.
 - Issue 09 REWRITTEN Dec 3 for Sun Dec 6 (PR "Issue 09 for Sunday, December 6"): the Nov 29 version never sent
   (Newsletter tab only has an "Issue 06 sent" stamp), so the number stays 9 with fresh content.
   `issue-09-draft.js` is the stale Nov 29 text; don't archive from it. Code.gs needs Daniel to
