@@ -81,10 +81,8 @@ Owner: Daniel. Live site: https://newsociety.netlify.app (Netlify site id
 - Daniel chose to keep the homepage as the front page and point social bios at
   `/links` (TikTok and X now; Instagram needs a custom domain first).
 
-- Issue 09 did NOT actually send on Dec 6 (Daniel checked); it was archived on the site
-  the same day anyway. Plan agreed Dec 6: Daniel pastes the autopilot Code.gs and runs
-  sundaySend() the same day to send 09 (it emails him "sent to N" or he sends a screenshot
-  of the error), then installSundaySend(). Issue 10 = WEDNESDAY Dec 9 (short midweek
+- Issue 09 SENT Sun Dec 6 (afternoon), via sundaySend() after Daniel pasted the autopilot
+  Code.gs (the morning attempt had not sent). Already archived on the site (#77). Issue 10 = WEDNESDAY Dec 9 (short midweek
   catch-up), Issue 11 = Sunday Dec 13, then weekly. Each must be on GitHub main
   (set-next-issue.py) before 10 AM ET on its day.
 - Issue 09 REWRITTEN Dec 3 for Sun Dec 6 (PR "Issue 09 for Sunday, December 6"): the Nov 29 version never sent
