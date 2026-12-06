@@ -621,7 +621,7 @@ const NEWSLETTER_ISSUE = {
     {
       tag: 'Sports', page: 'sports.html', color: '#4fb3a9',
       head: 'Selection Sunday: the 12-team field drops at noon.',
-      body: 'The committee reveals the College Football Playoff bracket today from noon to 3 p.m. ET on ESPN. Going into the conference title games, its top five was Georgia (11-1), Utah (12-0, the only unbeaten team in that group), Texas (10-2), Notre Dame (11-1) and Tennessee (10-2). UCLA fell from No. 9 to No. 14 and played No. 11 Indiana for the Big Ten title on Saturday. Closer to home, the Knicks are in a funk: six straight wins, then four straight losses, the last 114-103 at a Milwaukee team that is 5-18.'
+      body: 'The committee reveals the College Football Playoff bracket today from noon to 3 p.m. ET on ESPN. Going into the conference title games, its top five was Georgia (11-1), Utah (12-0, the only unbeaten team in that group), Texas (10-2), Notre Dame (11-1) and Tennessee (10-2). UCLA fell from No. 9 to No. 14 and lost the Big Ten title game to No. 11 Indiana, 31-21, on Saturday. Closer to home, the Knicks are in a funk: six straight wins, then four straight losses, the last 114-103 at a Milwaukee team that is 5-18.'
     },
     {
       tag: 'Fashion', page: 'fashion.html', color: '#b58cff',
