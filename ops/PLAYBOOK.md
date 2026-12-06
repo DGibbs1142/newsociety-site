@@ -11,7 +11,7 @@
 
 ## 2. Series numbering (feels like a show)
 Current counters (increment after each post):
-- Nightly Debate: #1 = Knicks–Heat (posted Nov 28 AM). #2 = Macy's 100th parade (Nov 28 ~10:50 AM, Bluey vs Hello Kitty). #3 = CFP rankings Dec 1 (IG Reel via Windsor Thu Dec 3 ~8:15 AM; Giants/Jets Sun finals never posted, Chrome was down). #4 = Knicks skid (Dec 3). #5 = Chiefs 17 Rams 10 TNF (posted Fri Dec 4 ~7:30 AM, all 4 platforms). #6 = Big Ten title, Indiana 31 UCLA 21 (Sun Dec 6 ~12:15 AM ET; IG Reel only via Windsor, Chrome was down; TikTok/YouTube/X still to post from bigten/nightly-debate-6-big-ten.mp4). Next = #7.
+- Nightly Debate: #1 = Knicks–Heat (posted Nov 28 AM). #2 = Macy's 100th parade (Nov 28 ~10:50 AM, Bluey vs Hello Kitty). #3 = CFP rankings Dec 1 (IG Reel via Windsor Thu Dec 3 ~8:15 AM; Giants/Jets Sun finals never posted, Chrome was down). #4 = Knicks skid (Dec 3). #5 = Chiefs 17 Rams 10 TNF (posted Fri Dec 4 ~7:30 AM, all 4 platforms). #6 = Big Ten title, Indiana 31 UCLA 21 (IG Reel via Windsor ~12:15 AM Dec 6; TikTok, YouTube, X posted ~9:35 AM Dec 6 with Richard 94 fixed; the IG Reel card says 93). Next = #7.
 - FALLBACK when Chrome is down: IG posts/comments work through Windsor (connector instagram, account 17841445215625868): host the mp4 on the repo's `social-media` branch (raw.githubusercontent.com URL), then create_video_post + create_comment. No poll or music that way. Sports finals, CFP, pop culture nightly.
 - Cop or Drop: #1 = Bred 4s (Nov 27). #2 = AJ10 "Sacramento" (Dec 5). Next = #3.
 - Anime Debate: #1 = Rock Lee (Nov 27). #2 = Black Clover vs Overgeared, "anime of the fall?" (Nov 29 ~12 PM, Danny asked). #3 = "Best anime ending ever?" Lelouch birthday (Dec 5). Next = #4.
