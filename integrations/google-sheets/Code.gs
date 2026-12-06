@@ -649,8 +649,81 @@ const NEWSLETTER_ISSUE = {
   closer: 'What do you want more of? Hit reply. We read every one.'
 };
 
+// ---- Sunday autopilot ----
+// The week's issue is read from GitHub (next-issue.json, which Claude updates
+// in the repo), so Code.gs never has to be re-pasted for a new issue. If GitHub
+// can't be reached or the file is broken, the NEWSLETTER_ISSUE above is used.
+// sundaySend() runs from a weekly trigger (set up once with installSundaySend)
+// and only sends an issue whose dateline is today, so a stale issue never goes
+// out; everyone already stamped for this issue is skipped, so nobody gets two.
+const ISSUE_URL = 'https://raw.githubusercontent.com/DGibbs1142/newsociety-site/main/integrations/google-sheets/next-issue.json';
+const SEND_TZ = 'America/New_York';
+let ISSUE_CACHE_ = null;
+
+function currentIssue_() {
+  if (ISSUE_CACHE_) return ISSUE_CACHE_;
+  try {
+    const res = UrlFetchApp.fetch(ISSUE_URL + '?t=' + Date.now(), { muteHttpExceptions: true });
+    if (res.getResponseCode() === 200) {
+      const i = JSON.parse(res.getContentText());
+      if (i && i.number && i.subject && (i.blocks || []).length) {
+        ISSUE_CACHE_ = i;
+        return i;
+      }
+    }
+    console.log('next-issue.json unavailable (' + res.getResponseCode() + '); using NEWSLETTER_ISSUE in Code.gs.');
+  } catch (e) {
+    console.log('Could not read next-issue.json (' + e + '); using NEWSLETTER_ISSUE in Code.gs.');
+  }
+  ISSUE_CACHE_ = NEWSLETTER_ISSUE;
+  return ISSUE_CACHE_;
+}
+
+function issueIsForToday_(issue) {
+  // Compare text, not parsed dates, so the script's own time zone can't shift
+  // the day: "Sunday, December 6, 2026" vs today in New York, "December 6, 2026".
+  const dated = String(issue.dateline || '').replace(/^[A-Za-z]+,\s*/, '').trim();
+  return dated === Utilities.formatDate(new Date(), SEND_TZ, 'MMMM d, yyyy');
+}
+
+// Runs every Sunday morning from the trigger. Sends this week's issue to
+// subscribers and RSVP guests, then emails the owner a one-line report.
+function sundaySend() {
+  const issue = currentIssue_();
+  const me = Session.getEffectiveUser().getEmail();
+  const num = String(issue.number).length < 2 ? '0' + issue.number : String(issue.number);
+  if (!issueIsForToday_(issue)) {
+    console.log('Issue ' + num + ' is dated ' + issue.dateline + ', not today: nothing sent.');
+    MailApp.sendEmail(me, 'NewSociety: no newsletter sent today',
+      'The Sunday send ran, but the issue ready on GitHub (Issue ' + num + ', ' + issue.dateline +
+      ') is not dated today, so nothing went out. Ask Claude to get this week\'s issue ready, then run sundaySend() in Apps Script.');
+    return { sent: 0, reason: 'not today' };
+  }
+  const a = sendNewsletter();
+  const b = sendNewsletterToRsvps();
+  const total = (a.sent || 0) + (b.sent || 0);
+  const held = (a.skipped || 0) + (b.skipped || 0);
+  MailApp.sendEmail(me, 'NewSociety: Issue ' + num + ' sent to ' + total,
+    'Issue ' + num + ' (' + issue.subject + ') went out to ' + (a.sent || 0) + ' subscriber(s) and ' +
+    (b.sent || 0) + ' RSVP guest(s).' + (held ? ' ' + held + ' were held back by the daily email limit; run sundaySend() again tomorrow.' : '') +
+    '\n\nTell Claude it sent so it goes up on the website.');
+  return { sent: total, held: held };
+}
+
+// Run ONCE from the Apps Script editor (choose installSundaySend, click Run,
+// Allow). Sets up the weekly Sunday 10 AM ET send; running it again just
+// replaces the old trigger, never adds a second.
+function installSundaySend() {
+  ScriptApp.getProjectTriggers().forEach(function (t) {
+    if (t.getHandlerFunction() === 'sundaySend') ScriptApp.deleteTrigger(t);
+  });
+  ScriptApp.newTrigger('sundaySend').timeBased().onWeekDay(ScriptApp.WeekDay.SUNDAY)
+    .atHour(10).nearMinute(0).inTimezone(SEND_TZ).create();
+  console.log('Weekly send set: every Sunday around 10 AM Eastern.');
+}
+
 function newsletterHeader_() {
-  const n = String(NEWSLETTER_ISSUE.number);
+  const n = String(currentIssue_().number);
   return 'Issue ' + (n.length < 2 ? '0' + n : n) + ' sent';
 }
 
@@ -742,7 +815,7 @@ function rsvpNewsletterRecipients_() {
 }
 
 function requireIssue_() {
-  const i = NEWSLETTER_ISSUE;
+  const i = currentIssue_();
   if (!i.number || !String(i.subject || '').trim() || !(i.blocks || []).length) {
     throw new Error('Fill in NEWSLETTER_ISSUE first (number, subject, and at least one block).');
   }
@@ -771,7 +844,7 @@ function newsletterRecipients_(sheet, header) {
 }
 
 function newsletterMessage_(email, audience) {
-  const issue = NEWSLETTER_ISSUE;
+  const issue = currentIssue_();
   const site = 'https://newsociety.netlify.app';
   const num = String(issue.number).length < 2 ? '0' + issue.number : String(issue.number);
   const rsvp = audience === 'rsvp';
