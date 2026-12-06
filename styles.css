@@ -1994,3 +1994,6 @@ body:has(.cta-signup) .footer-signup{ display:none; }
 .drop-card.is-new{ animation:live-new-flash 2.4s ease-out 1; }
 @keyframes live-new-flash{ from{ box-shadow:inset 0 0 0 2px var(--accent); } to{ box-shadow:inset 0 0 0 2px transparent; } }
 @media (prefers-reduced-motion: reduce){ .drop-card.is-new{ animation:none; } }
+/* "Our coverage" on pillar pages (written by build-stories.py) */
+.story-more-body{ font-size:14px; line-height:1.5; color:var(--text-muted); }
+#ourCoverage .story-more-grid{ grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr)); }
