@@ -374,4 +374,55 @@ else:
     nl = nl.replace('</head>', ld_block + '\n</head>', 1)
 io.open(nl_path, 'w', encoding='utf-8').write(nl)
 
+# ---- "Our coverage" on each pillar page ----
+# Plain HTML (no script needed) listing the stories we've run for that pillar,
+# newest first, with a one-line summary. Search engines see real text and
+# links on the pillar pages, whose other cards are drawn by JavaScript from
+# outside APIs. Written between pillar-stories markers, or added just before
+# the follow CTA the first time.
+COVERAGE_MAX = 9
+by_page = {}
+for (i, b), slug in zip(stories, slugs):
+    by_page.setdefault(b['page'].lstrip('/'), []).append((i, b, slug))
+pillar_pages = 0
+for page, items in by_page.items():
+    path = os.path.join(REPO, page)
+    if not os.path.exists(path):
+        continue
+    label = items[0][1]['tag'].strip()
+    cards = ''.join('''      <a class="story-more-card" href="/stories/%s.html" style="--tag:%s">
+        <span class="story-more-meta mono">%s &middot; %s</span>
+        <span class="story-more-head">%s</span>
+        <span class="story-more-body">%s</span>
+      </a>
+''' % (slug, a(b['color'] or '#6e56ff'), t(i['no']), t(i['date']), t(b['head']), t(re.sub(r'[.,;:]+…$', '…', summary(b['body'], 140))))
+        for i, b, slug in items[:COVERAGE_MAX])
+    more = len(items) - COVERAGE_MAX
+    button = ('Every issue (%d more %s stories) &rarr;' % (more, t(label.lower()))) if more > 0 else 'Every issue &rarr;'
+    section = '''<!-- pillar-stories:start -->
+<section id="ourCoverage" aria-labelledby="ourCoverageTitle">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="section-label">// our coverage</div>
+        <h2 class="section-title display" id="ourCoverageTitle">%s, in our words.</h2>
+      </div>
+      <a class="btn btn-ghost" href="/newsletter.html">%s</a>
+    </div>
+    <div class="story-more-grid">
+%s    </div>
+  </div>
+</section>
+<!-- pillar-stories:end -->''' % (t(label), button, cards)
+    h = io.open(path, encoding='utf-8').read()
+    if '<!-- pillar-stories:start -->' in h:
+        h = re.sub(r'<!-- pillar-stories:start -->.*?<!-- pillar-stories:end -->', lambda m: section, h, flags=re.S)
+    elif '<section class="cta" id="follow">' in h:
+        h = h.replace('<section class="cta" id="follow">', section + '\n\n<section class="cta" id="follow">', 1)
+    else:
+        continue
+    io.open(path, 'w', encoding='utf-8').write(h)
+    pillar_pages += 1
+print('wrote our-coverage on %d pillar pages' % pillar_pages)
+
 print('wrote %d story pages and %d issue pages' % (len(written), len(issue_written)))

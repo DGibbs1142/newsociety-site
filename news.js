@@ -16,7 +16,7 @@ function mapGNewsArticle(article){
     title: article.title,
     body: article.content || article.description || '',
     shortBody: article.description || '',
-    status: `NewSociety Wire · ${timeAgo(article.publishedAt)}`,
+    status: `${article.source?.name || 'NewSociety Wire'} · ${timeAgo(article.publishedAt)}`,
     source: article.source?.name || 'Wire',
     url: article.url,
     publishedAt: article.publishedAt,
@@ -71,12 +71,28 @@ function renderError(message){
     'The wire is quiet right now. Refresh in a few minutes for fresh headlines.');
 }
 
+async function fetchLiveHeadlines(max){
+  // Real-time NPR/BBC headlines (/api/headlines) first; GNews (12-hour delay
+  // on its free plan) when the feeds fail or come back empty.
+  try{
+    const r = await fetch(`/api/headlines?max=${max}`);
+    if(r.ok){
+      const d = await r.json();
+      if(d.articles && d.articles.length) return d;
+    }
+  }catch{}
+  return null;
+}
+
 async function loadNews(){
   try{
-    const res = await fetch('/api/gnews?op=headlines&category=general&max=10');
-    if(res.status === 403 || res.status === 429) throw new Error('GNews usage limit reached');
-    if(!res.ok) throw new Error(`${res.status} ${res.statusText}`);
-    const data = await res.json();
+    let data = await fetchLiveHeadlines(10);
+    if(!data){
+      const res = await fetch('/api/gnews?op=headlines&category=general&max=10');
+      if(res.status === 403 || res.status === 429) throw new Error('GNews usage limit reached');
+      if(!res.ok) throw new Error(`${res.status} ${res.statusText}`);
+      data = await res.json();
+    }
     const articles = (data.articles || []).map(mapGNewsArticle);
     if(!articles.length) throw new Error('No articles returned');
     feedCache.save('news', articles.slice(0, 6));
