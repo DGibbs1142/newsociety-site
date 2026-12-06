@@ -90,6 +90,18 @@ Owner: Daniel. Live site: https://newsociety.netlify.app (Netlify site id
   `issue-09-draft.js` is the stale Nov 29 text; don't archive from it. Code.gs needs Daniel to
   authorize the new scopes (run previewNewsletter, Allow) BEFORE a new web-app deployment version.
 
+## Live news (Dec 6, 2026, #81-#83, deployed)
+- `/api/headlines` (netlify/functions/headlines.mts + lib/rss.mts) reads NPR News, BBC US & Canada
+  and BBC World RSS: real-time, newest first, deduped, CDN-cached 10 min, last-good copy for 6 h.
+  Homepage News card, current-events.html and detail.js related news use it first and fall back to
+  GNews (free plan = 12-hour delay). BBC thumbnails are upsized 240 -> 480 (Daniel confirmed
+  pictures show). Headline + feed summary + link back only; revisit NPR/BBC terms if ads arrive.
+- Homepage live strip (homepage-live.js) refetches every 5 min (1 min during a live game) and on
+  tab return; "New" tag on changed cards, "Updated Xm ago" line. Fashion card filters to on-beat
+  headlines. Ages show only under 6 h.
+- Pillar pages have a static "Our coverage" section (pillar-stories markers) written by
+  build-stories.py, so add-issue.py refreshes it. It's for search: those pages were ~240 words.
+
 ## Things to know
 - Analytics: the Cloudflare Web Analytics beacon is on every page. Private
   dashboard: dash.cloudflare.com → Analytics & Logs → Web Analytics. Netlify
