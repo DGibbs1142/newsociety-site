@@ -13,8 +13,8 @@
 Current counters (increment after each post):
 - Nightly Debate: #1 = Knicks–Heat (posted Nov 28 AM). #2 = Macy's 100th parade (Nov 28 ~10:50 AM, Bluey vs Hello Kitty). #3 = CFP rankings Dec 1 (IG Reel via Windsor Thu Dec 3 ~8:15 AM; Giants/Jets Sun finals never posted, Chrome was down). #4 = Knicks skid (Dec 3). #5 = Chiefs 17 Rams 10 TNF (posted Fri Dec 4 ~7:30 AM, all 4 platforms). #6 = Big Ten title, Indiana 31 UCLA 21 (IG Reel via Windsor ~12:15 AM Dec 6; TikTok, YouTube, X posted ~9:35 AM Dec 6 with Richard 94 fixed; the IG Reel card says 93). Next = #7.
 - FALLBACK when Chrome is down: IG posts/comments work through Windsor (connector instagram, account 17841445215625868): host the mp4 on the repo's `social-media` branch (raw.githubusercontent.com URL), then create_video_post + create_comment. No poll or music that way. Sports finals, CFP, pop culture nightly.
-- Cop or Drop: #1 = Bred 4s (Nov 27). #2 = AJ10 "Sacramento" (Dec 5). Next = #3.
-- Anime Debate: #1 = Rock Lee (Nov 27). #2 = Black Clover vs Overgeared, "anime of the fall?" (Nov 29 ~12 PM, Danny asked). #3 = "Best anime ending ever?" Lelouch birthday (Dec 5). Next = #4.
+- Cop or Drop: #1 = Bred 4s (Nov 27). #2 = AJ10 "Sacramento" (Dec 5). #3 = Zendaya in Berlin, Mugler vs Givenchy (Dec 6). Next = #4.
+- Anime Debate: #1 = Rock Lee (Nov 27). #2 = Black Clover vs Overgeared, "anime of the fall?" (Nov 29 ~12 PM, Danny asked). #3 = "Best anime ending ever?" Lelouch birthday (Dec 5). #4 = This week in anime (Dec 6). Next = #5.
 - Tunnel Fit: Monday Nov 30 = #1.
 - Results cards reuse the debate's number.
 Usage: card label starts with "<SERIES> #N · ..." (e.g. "NIGHTLY DEBATE #1 · NBA · KNICKS"). TikTok/IG caption starts "<Series> #N:". YouTube title ends "| <Series> #N #Shorts" when it fits under 100 chars; always first line of description. Log the number in the tracker Post column.
