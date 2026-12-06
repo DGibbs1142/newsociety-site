@@ -27,6 +27,7 @@ async function homeLatestSports(){
     const home = comp?.competitors?.find(c => c.homeAway === 'home');
     return {
       pillar: 'Sports', title: event.name, status: statusText, imageUrl: home?.team?.logo || '',
+      live: event.status?.type?.state === 'in',
       href: buildDetailLink({
         title: event.name, status: statusText, source: 'ESPN', url: event.links?.[0]?.href || '',
         espnId: event.id, espnPath: event.leaguePath, espnLeague: event.leagueLabel,
@@ -83,10 +84,13 @@ async function homeLatestFashion(){
     const res = await fetch('/api/gnews?op=search&q=fashion&max=10');
     if(!res.ok) return null;
     const data = await res.json();
-    const a = data.articles?.[0];
+    // A plain "fashion" search also returns sports and business stories that
+    // only mention the word, so lead with headlines that are about fashion.
+    const onBeat = (data.articles || []).filter(a => FASHION_WORDS.test(a.title || ''));
+    const a = newestArticle(onBeat.length ? onBeat : data.articles);
     if(!a) return null;
     return {
-      pillar: 'Fashion', title: a.title, status: a.source?.name || 'Wire', imageUrl: a.image || '',
+      pillar: 'Fashion', title: a.title, status: a.source?.name || 'Wire', publishedAt: a.publishedAt, imageUrl: a.image || '',
       href: buildDetailLink({
         title: a.title, body: a.content || a.description || '', status: a.source?.name || 'Wire',
         source: a.source?.name || 'Wire', url: a.url, publishedAt: a.publishedAt, imageUrl: a.image || '',
@@ -128,10 +132,10 @@ async function homeLatestNews(){
     const res = await fetch('/api/gnews?op=headlines&category=general&max=10');
     if(!res.ok) return null;
     const data = await res.json();
-    const a = data.articles?.[0];
+    const a = newestArticle(data.articles);
     if(!a) return null;
     return {
-      pillar: 'Current Events', title: a.title, status: a.source?.name || 'Wire', imageUrl: a.image || '',
+      pillar: 'Current Events', title: a.title, status: a.source?.name || 'Wire', publishedAt: a.publishedAt, imageUrl: a.image || '',
       href: buildDetailLink({
         title: a.title, body: a.content || a.description || '', status: a.source?.name || 'Wire',
         source: a.source?.name || 'Wire', url: a.url, publishedAt: a.publishedAt, imageUrl: a.image || '',
@@ -141,19 +145,70 @@ async function homeLatestNews(){
   }catch{ return null; }
 }
 
+// The strip keeps itself current while the page is open: it refetches every
+// few minutes (every minute while a game is live), and again when the
+// reader comes back to the tab. Our own /api answers are cached at the edge,
+// so refreshing costs almost no function calls. Cards that changed since the
+// last pass get a brief "New" tag; the head says when it last updated.
+const HOME_REFRESH_MS = 5 * 60 * 1000;
+const HOME_LIVE_GAME_MS = 60 * 1000;
+let homeLastLoad = 0;
+let homeLastTitles = null;
+let homeTimer = null;
+let homeLoading = false;
+
+const FASHION_WORDS = /fashion|runway|couture|designer|collection|gown|dress|outfit|look|style|wore|wears|model|beauty|vogue|met gala|chanel|dior|gucci|prada|vuitton|balenciaga|versace|hermès|hermes|sneaker/i;
+
+function newestArticle(articles){
+  const list = (articles || []).filter(a => a && a.title);
+  return list.sort((a, b) => (Date.parse(b.publishedAt) || 0) - (Date.parse(a.publishedAt) || 0))[0];
+}
+
+function homeAgo(time){
+  const mins = Math.max(0, Math.round((Date.now() - new Date(time).getTime()) / 60000));
+  if(!isFinite(mins)) return '';
+  if(mins < 1) return 'just now';
+  if(mins < 60) return `${mins}m ago`;
+  const hours = Math.round(mins / 60);
+  return hours < 24 ? `${hours}h ago` : `${Math.round(hours / 24)}d ago`;
+}
+
+function homeStatusText(item){
+  // Ages show only while a story is fresh (under 6 hours); older wire copy
+  // just shows its source.
+  const fresh = item.publishedAt && Date.now() - new Date(item.publishedAt).getTime() < 6 * 3600 * 1000;
+  const age = fresh ? homeAgo(item.publishedAt) : '';
+  return `${item.pillar} · ${item.status}${age ? ' · ' + age : ''}`;
+}
+
+function showHomeUpdated(){
+  const el = document.getElementById('liveNowUpdated');
+  if(!el || !homeLastLoad) return;
+  el.textContent = `Updated ${homeAgo(homeLastLoad)}`;
+  el.dateTime = new Date(homeLastLoad).toISOString();
+}
+
 async function loadHomepageLive(){
   const grid = document.getElementById('liveNowGrid');
   const section = document.getElementById('liveNowSection');
-  if(!grid) return;
+  if(!grid || homeLoading) return;
+  homeLoading = true;
 
   const fetchers = [homeLatestSports, homeLatestAnime, homeLatestPopCulture, homeLatestFashion, homeLatestMusic, homeLatestNews];
   const results = (await Promise.all(fetchers.map(fn => fn()))).filter(Boolean);
+  homeLoading = false;
 
   if(!results.length){
-    grid.innerHTML = '';
-    if(section) section.style.display = 'none';
+    // A failed refresh keeps the cards already showing; only the first
+    // load hides the section.
+    if(!homeLastTitles){
+      grid.innerHTML = '';
+      if(section) section.style.display = 'none';
+    }
+    scheduleHomeRefresh(false);
     return;
   }
+  if(section) section.style.display = '';
 
   // Followed pillars (site.js) lead the strip; otherwise the usual order.
   const followed = (typeof getFollowedPillars === 'function' ? getFollowedPillars() : [])
@@ -161,6 +216,17 @@ async function loadHomepageLive(){
       'fashion.html': 'Fashion', 'music.html': 'Music', 'current-events.html': 'Current Events' })[page]);
   const rank = item => { const i = followed.indexOf(item.pillar); return i === -1 ? followed.length : i; };
   results.sort((a, b) => rank(a) - rank(b));
+
+  const before = homeLastTitles;
+  homeLastTitles = Object.fromEntries(results.map(r => [r.pillar, r.title]));
+
+  // Don't rebuild under a reader who is using a card (focus or a Save tap).
+  if(before && grid.contains(document.activeElement)){
+    homeLastLoad = Date.now();
+    showHomeUpdated();
+    scheduleHomeRefresh(results.some(r => r.live));
+    return;
+  }
 
   grid.innerHTML = '';
   results.forEach(item => {
@@ -170,16 +236,53 @@ async function loadHomepageLive(){
 
     const status = document.createElement('span');
     status.className = 'drop-status mono';
-    status.textContent = `${item.pillar} · ${item.status}`;
+    status.textContent = homeStatusText(item);
+    if(item.publishedAt && homeStatusText(item) !== `${item.pillar} · ${item.status}`) status.dataset.published = item.publishedAt;
 
     const h4 = document.createElement('h3');
     h4.textContent = item.title;
+
+    if(before && before[item.pillar] !== item.title){
+      const tag = document.createElement('span');
+      tag.className = 'live-new-tag mono';
+      tag.textContent = 'New';
+      status.prepend(tag);
+      card.classList.add('is-new');
+    }
 
     card.append(status, h4);
     attachCardImage(card, item.imageUrl);
     attachSaveButton(card, { href: card.href, title: item.title, pillar: item.pillar, status: item.status, imageUrl: item.imageUrl || '' });
     grid.appendChild(card);
   });
+
+  homeLastLoad = Date.now();
+  showHomeUpdated();
+  scheduleHomeRefresh(results.some(r => r.live));
 }
+
+function scheduleHomeRefresh(gameLive){
+  clearTimeout(homeTimer);
+  homeTimer = setTimeout(() => {
+    if(document.visibilityState === 'visible') loadHomepageLive();
+    else scheduleHomeRefresh(gameLive);
+  }, gameLive ? HOME_LIVE_GAME_MS : HOME_REFRESH_MS);
+}
+
+// Back on the tab after a while: refresh now rather than wait for the timer.
+document.addEventListener('visibilitychange', () => {
+  if(document.visibilityState === 'visible' && homeLastLoad && Date.now() - homeLastLoad > HOME_LIVE_GAME_MS){
+    loadHomepageLive();
+  }
+});
+
+// Keep the "Updated" line and the article ages honest between refreshes.
+setInterval(() => {
+  if(document.visibilityState !== 'visible') return;
+  showHomeUpdated();
+  document.querySelectorAll('#liveNowGrid .drop-status[data-published]').forEach(el => {
+    el.lastChild.textContent = el.lastChild.textContent.replace(/ · [^·]*$/, ' · ' + homeAgo(el.dataset.published));
+  });
+}, 30 * 1000);
 
 loadHomepageLive();
