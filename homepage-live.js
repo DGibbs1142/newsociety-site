@@ -127,11 +127,27 @@ async function homeLatestMusic(){
   }catch{ return null; }
 }
 
+async function fetchLiveHeadlines(max){
+  // Real-time NPR/BBC headlines (/api/headlines) first; GNews (12-hour delay
+  // on its free plan) when the feeds fail or come back empty.
+  try{
+    const r = await fetch(`/api/headlines?max=${max}`);
+    if(r.ok){
+      const d = await r.json();
+      if(d.articles && d.articles.length) return d;
+    }
+  }catch{}
+  return null;
+}
+
 async function homeLatestNews(){
   try{
-    const res = await fetch('/api/gnews?op=headlines&category=general&max=10');
-    if(!res.ok) return null;
-    const data = await res.json();
+    let data = await fetchLiveHeadlines(10);
+    if(!data){
+      const res = await fetch('/api/gnews?op=headlines&category=general&max=10');
+      if(!res.ok) return null;
+      data = await res.json();
+    }
     const a = newestArticle(data.articles);
     if(!a) return null;
     return {
