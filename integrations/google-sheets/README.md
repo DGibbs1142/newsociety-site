@@ -71,7 +71,7 @@ changes to those are kept on every rebuild.
 
 Apps Script reads each week's issue from GitHub
 (`integrations/google-sheets/next-issue.json` on main), and a weekly trigger
-sends it every **Sunday around 10 AM Eastern**. Nobody re-pastes `Code.gs` or
+checks **every morning around 10 AM Eastern** and sends any issue dated that day (Sundays, plus the occasional midweek issue). Nobody re-pastes `Code.gs` or
 runs anything by hand.
 
 - **One-time setup (Daniel):** paste this `Code.gs` into Apps Script once more,

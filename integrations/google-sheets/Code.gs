@@ -653,8 +653,8 @@ const NEWSLETTER_ISSUE = {
 // The week's issue is read from GitHub (next-issue.json, which Claude updates
 // in the repo), so Code.gs never has to be re-pasted for a new issue. If GitHub
 // can't be reached or the file is broken, the NEWSLETTER_ISSUE above is used.
-// sundaySend() runs from a weekly trigger (set up once with installSundaySend)
-// and only sends an issue whose dateline is today, so a stale issue never goes
+// sundaySend() runs from a daily 10 AM trigger (set up once with
+// installSundaySend) and only sends an issue whose dateline is today, so a stale issue never goes
 // out; everyone already stamped for this issue is skipped, so nobody gets two.
 const ISSUE_URL = 'https://raw.githubusercontent.com/DGibbs1142/newsociety-site/main/integrations/google-sheets/next-issue.json';
 const SEND_TZ = 'America/New_York';
@@ -694,6 +694,8 @@ function sundaySend() {
   const num = String(issue.number).length < 2 ? '0' + issue.number : String(issue.number);
   if (!issueIsForToday_(issue)) {
     console.log('Issue ' + num + ' is dated ' + issue.dateline + ', not today: nothing sent.');
+    // The trigger runs every morning; only nag on Sundays, the regular send day.
+    if (Utilities.formatDate(new Date(), SEND_TZ, 'EEEE') !== 'Sunday') return { sent: 0, reason: 'not today' };
     MailApp.sendEmail(me, 'NewSociety: no newsletter sent today',
       'The Sunday send ran, but the issue ready on GitHub (Issue ' + num + ', ' + issue.dateline +
       ') is not dated today, so nothing went out. Ask Claude to get this week\'s issue ready, then run sundaySend() in Apps Script.');
@@ -711,15 +713,16 @@ function sundaySend() {
 }
 
 // Run ONCE from the Apps Script editor (choose installSundaySend, click Run,
-// Allow). Sets up the weekly Sunday 10 AM ET send; running it again just
-// replaces the old trigger, never adds a second.
+// Allow). Checks every morning around 10 AM ET and sends whatever issue is
+// dated that day (usually Sunday; a midweek issue works the same way). Running
+// it again just replaces the old trigger, never adds a second.
 function installSundaySend() {
   ScriptApp.getProjectTriggers().forEach(function (t) {
     if (t.getHandlerFunction() === 'sundaySend') ScriptApp.deleteTrigger(t);
   });
-  ScriptApp.newTrigger('sundaySend').timeBased().onWeekDay(ScriptApp.WeekDay.SUNDAY)
+  ScriptApp.newTrigger('sundaySend').timeBased().everyDays(1)
     .atHour(10).nearMinute(0).inTimezone(SEND_TZ).create();
-  console.log('Weekly send set: every Sunday around 10 AM Eastern.');
+  console.log('Daily check set: around 10 AM Eastern, sends any issue dated that day.');
 }
 
 function newsletterHeader_() {
