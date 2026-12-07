@@ -29,7 +29,7 @@ Owner: Daniel. Live site: https://newsociety.netlify.app (Netlify site id
   `integrations/google-sheets/next-issue.json` on GitHub main and a DAILY 10 AM ET trigger runs
   `sundaySend()` (sends only if the dateline is that day, any weekday; emails Daniel the
   result). Weekly job: write the issue, `set-next-issue.py`, PR merged before Sunday 10 AM.
-  Daniel must paste Code.gs once more and run `installSundaySend` once. Details: README.
+  Daniel pasted Code.gs and ran `installSundaySend` (Dec 7): the daily trigger is installed. Details: README.
 - Written and sent from Google Apps Script: `integrations/google-sheets/Code.gs`
   (`NEWSLETTER_ISSUE`, then `previewNewsletter()` / `sendNewsletter()`).
 - After an issue SENDS (never before): `python3 integrations/google-sheets/add-issue.py .`
