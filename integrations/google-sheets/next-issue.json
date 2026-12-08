@@ -1,43 +1,43 @@
 {
-  "number": 9,
-  "dateline": "Sunday, December 6, 2026",
-  "subject": "The Week in Culture — Selection Sunday, Chanel’s big night in London, and 30 weeks of “Choosin’ Texas”",
-  "intro": "We went quiet for a few Sundays, so this one catches you up: the College Football Playoff field drops today, fashion handed out its biggest awards, the year-end charts are in, and New York’s parade turned 100 two days late.",
+  "number": 10,
+  "dateline": "Wednesday, December 9, 2026",
+  "subject": "The Week in Culture — Wake Forest crashes the top four, The Odyssey leads the Globes, and Mariah is back at No. 1",
+  "intro": "A quick midweek catch-up, because a lot happened since Sunday: the playoff field is set, the Golden Globe nominations are out, and Christmas finally took the Hot 100 back.",
   "blocks": [
     {
       "tag": "Sports",
       "page": "sports.html",
       "color": "#4fb3a9",
-      "head": "Selection Sunday: the 12-team field drops at noon.",
-      "body": "The committee reveals the College Football Playoff bracket today from noon to 3 p.m. ET on ESPN. Going into the conference title games, its top five was Georgia (11-1), Utah (12-0, the only unbeaten team in that group), Texas (10-2), Notre Dame (11-1) and Tennessee (10-2). UCLA fell from No. 9 to No. 14 and lost the Big Ten title game to No. 11 Indiana, 31-21, on Saturday. Closer to home, the Knicks are in a funk: six straight wins, then four straight losses, the last 114-103 at a Milwaukee team that is 5-18."
-    },
-    {
-      "tag": "Fashion",
-      "page": "fashion.html",
-      "color": "#b58cff",
-      "head": "Chanel’s Matthieu Blazy is Designer of the Year.",
-      "body": "At the Fashion Awards at London’s Royal Albert Hall on Monday, hosted by Ncuti Gatwa, Blazy took the top prize for his work at Chanel. Louise Trotter won British Womenswear Designer of the Year for Bottega Veneta, Simone Rocha won British Menswear Designer of the Year, Conner Ives took the Vanguard award and Awar Odhiang was named Model of the Year. Yohji Yamamoto received the Outstanding Achievement award, and George Michael was honoured with a posthumous Special Recognition award, accepted by Kate Moss."
-    },
-    {
-      "tag": "Music",
-      "page": "music.html",
-      "color": "#5aa0e8",
-      "head": "“Choosin’ Texas” is the song of the year, officially.",
-      "body": "Billboard’s year-end charts are out, and Ella Langley’s “Choosin’ Texas” is the No. 1 Hot 100 song of 2026. It also topped Apple Music’s global songs chart for the year, and this week it logged a 30th week at No. 1 on the Hot 100. Taylor Swift was Billboard’s Top Artist for a record fifth time, and Morgan Wallen’s “I’m the Problem” was the year’s top album."
-    },
-    {
-      "tag": "Anime",
-      "page": "anime.html",
-      "color": "#e0679a",
-      "head": "Black Clover is back, and it is landing.",
-      "body": "Season 2 premiered on October 3, five years after the first series wrapped at 170 episodes, with a new director, Ayataka Tanemura, taking over from Tatsuya Yoshihara at Studio Pierrot. Episode 3 hit a 9.6 on IMDb and topped an early-fall ranking of the season’s best-rated episodes, and new episodes are streaming on Crunchyroll. Our anime debate this week: is it the anime of the fall, or does Overgeared take it?"
+      "head": "Wake Forest crashed the top four.",
+      "body": "On Saturday the Demon Deacons beat Miami 34-31 for their first ACC title since 2006. Miami’s fake field goal on fourth down failed with the game tied, and Connor Calvert’s 45-yarder won it with 1:49 left. On Sunday the committee made Wake Forest the No. 4 seed, with a first-round bye behind Georgia, Utah and Notre Dame. The first round: Indiana at BYU on Friday, December 18, at 8 p.m. ET, then Saturday, December 19: Iowa at Tennessee (noon), Boise State at Texas (3:30) and Texas Tech at Miami (7:30). Miami got in anyway. Which first-round game are you watching?"
     },
     {
       "tag": "Pop culture",
       "page": "pop-culture.html",
       "color": "#e3a34b",
-      "head": "The Macy’s parade turned 100, two days late.",
-      "body": "A nor’easter pushed the 100th Macy’s Thanksgiving Day Parade from Thursday to Saturday, the first postponement in its history. When it stepped off on Central Park West it brought a record 100 inflatables, including seven new balloons such as Bluey, Hello Kitty and Underdog, with RAYE kicking things off. Worth the wait."
+      "head": "The Odyssey leads the Golden Globes.",
+      "body": "Monday’s nominations gave Christopher Nolan’s The Odyssey nine, including Best Motion Picture – Drama and Best Director, with acting nods for Matt Damon, Anne Hathaway, John Leguizamo and Samantha Morton. La Bola Negra and The Invite are next with seven each. At the box office, The Hunger Games: Sunrise on the Reaping won its third straight weekend with about $22 million, while Violent Night 2 opened below forecasts in third."
+    },
+    {
+      "tag": "Music",
+      "page": "music.html",
+      "color": "#5aa0e8",
+      "head": "Mariah ended the “Choosin’ Texas” run.",
+      "body": "“All I Want for Christmas Is You” is back at No. 1 on the Hot 100 dated December 12, its 23rd week on top. It ends the reign of Ella Langley’s “Choosin’ Texas,” which held the top spot for 30 weeks and is Billboard’s song of the year. Holiday classics are crowding the top 10 again. Mariah season is officially open."
+    },
+    {
+      "tag": "Anime",
+      "page": "anime.html",
+      "color": "#e0679a",
+      "head": "Hirayasumi has a date: January 9.",
+      "body": "The slice-of-life manga about a 29-year-old who inherits a Tokyo house from the elderly woman he befriended premieres Saturday, January 9, on NHK General in Japan, and streams worldwide on Netflix. The main trailer, out Monday, debuts a new opening theme by Gen Hoshino; TOMOO sings the ending. One for anyone who wants a slower show in the winter lineup."
+    },
+    {
+      "tag": "Fashion",
+      "page": "fashion.html",
+      "color": "#b58cff",
+      "head": "Chanel took Rome.",
+      "body": "Two days after being named Designer of the Year, Matthieu Blazy showed Chanel’s Métiers d’art 2027 collection on December 2 at Rome’s Palazzo Farnese, now the French Embassy. It was his second Métiers d’art show and his first in Italy: the city’s marble turned into tweed and its painted cherubs into silk linings, with Olivia Dean and Margaret Qualley in the front row."
     }
   ],
   "live": "Launch party incoming. The date and venue are almost locked, and this list hears first.",
