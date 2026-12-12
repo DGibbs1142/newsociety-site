@@ -29,7 +29,7 @@ Owner: Daniel. Live site: https://newsociety.netlify.app (Netlify site id
   `integrations/google-sheets/next-issue.json` on GitHub main and a DAILY 10 AM ET trigger runs
   `sundaySend()` (sends only if the dateline is that day, any weekday; emails Daniel the
   result). Weekly job: write the issue, `set-next-issue.py`, PR merged before Sunday 10 AM.
-  Daniel must paste Code.gs once more and run `installSundaySend` once. Details: README.
+  Daniel pasted Code.gs and ran `installSundaySend` (Dec 7): the daily trigger is installed. Details: README.
 - Written and sent from Google Apps Script: `integrations/google-sheets/Code.gs`
   (`NEWSLETTER_ISSUE`, then `previewNewsletter()` / `sendNewsletter()`).
 - After an issue SENDS (never before): `python3 integrations/google-sheets/add-issue.py .`
@@ -83,16 +83,38 @@ Owner: Daniel. Live site: https://newsociety.netlify.app (Netlify site id
 - Daniel chose to keep the homepage as the front page and point social bios at
   `/links` (TikTok and X now; Instagram needs a custom domain first).
 
-- Issue 09 did NOT actually send on Dec 6 (Daniel checked); it was archived on the site
-  the same day anyway. Plan agreed Dec 6: Daniel pastes the autopilot Code.gs and runs
-  sundaySend() the same day to send 09 (it emails him "sent to N" or he sends a screenshot
-  of the error), then installSundaySend(). Issue 10 = WEDNESDAY Dec 9 (short midweek
+- Issue 09 SENT Sun Dec 6 (afternoon), via sundaySend() after Daniel pasted the autopilot
+  Code.gs (the morning attempt had not sent). Already archived on the site (#77). Issue 10 = WEDNESDAY Dec 9 (short midweek
   catch-up), Issue 11 = Sunday Dec 13, then weekly. Each must be on GitHub main
   (set-next-issue.py) before 10 AM ET on its day.
 - Issue 09 REWRITTEN Dec 3 for Sun Dec 6 (PR "Issue 09 for Sunday, December 6"): the Nov 29 version never sent
   (Newsletter tab only has an "Issue 06 sent" stamp), so the number stays 9 with fresh content.
   `issue-09-draft.js` is the stale Nov 29 text; don't archive from it. Code.gs needs Daniel to
   authorize the new scopes (run previewNewsletter, Allow) BEFORE a new web-app deployment version.
+
+## Live news (Dec 6, 2026, #81-#83, deployed)
+- `/api/headlines` (netlify/functions/headlines.mts + lib/rss.mts) reads NPR News, BBC US & Canada
+  and BBC World RSS: real-time, newest first, deduped, CDN-cached 10 min, last-good copy for 6 h.
+  Homepage News card, current-events.html and detail.js related news use it first and fall back to
+  GNews (free plan = 12-hour delay). BBC thumbnails are upsized 240 -> 480 (Daniel confirmed
+  pictures show). Headline + feed summary + link back only; revisit NPR/BBC terms if ads arrive.
+- Homepage live strip (homepage-live.js) refetches every 5 min (1 min during a live game) and on
+  tab return; "New" tag on changed cards, "Updated Xm ago" line. Fashion card filters to on-beat
+  headlines. Ages show only under 6 h.
+- Pillar pages have a static "Our coverage" section (pillar-stories markers) written by
+  build-stories.py, so add-issue.py refreshes it. It's for search: those pages were ~240 words.
+
+## Issue 10 and the safety net (Dec 12, 2026)
+- The Wednesday Dec 9 Issue 10 (PR #84) was never merged, so it never sent; #84 closed.
+  Issue 10 is now SUNDAY Dec 13 (PR #85, `issue-10-notes.md`), carrying over what was
+  still current. Heisman winner to be added Sat night before Daniel merges.
+  After it sends: add-issue.py, PR, merge, one deploy. Next: Issue 11 = Sunday Dec 20.
+- `.github/workflows/issue-merge-reminder.yml` (#86): twice a day (≈6-7 PM ET and 7-8 AM ET)
+  comments on any open PR that changes next-issue.json with an issue dated today/tomorrow
+  that isn't on main yet. GitHub emails Daniel. Never merges.
+- Debate block (#87, deployed Dec 12): labels by age ("last night", "Thursday, Dec 10") and
+  hides when `posted` is more than 3 days old. No debate posted since Dec 7 (#8, NBA Cup);
+  the posting routine seems stopped. Posting a new one to the `debates` branch brings it back.
 
 ## Things to know
 - Analytics: the Cloudflare Web Analytics beacon is on every page. Private
