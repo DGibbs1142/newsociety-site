@@ -21,9 +21,29 @@
     if (text != null) e.textContent = text;
     return e;
   }
+  // How many days old the debate is, counted in New York calendar days, from
+  // its "posted" date (YYYY-MM-DD). null when the date is missing or unreadable.
+  function ageInDays(posted) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(posted || '')) return null;
+    var today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date());
+    return Math.round((Date.parse(today) - Date.parse(posted)) / 86400000);
+  }
+  var MAX_AGE_DAYS = 3;
+
   function render(block, d) {
     var L = d && d.latest;
     if (!L || !L.title) return;
+    // A debate's question usually points at a game or episode that night, so
+    // an old one would read as stale: label it by day, and stop showing it
+    // once it is more than three days old (the block stays hidden until the
+    // next one is posted).
+    var age = ageInDays(L.posted);
+    if (age !== null && age > MAX_AGE_DAYS) { block.hidden = true; return; }
+    var label = block.querySelector('[data-debate-label]');
+    if (label && age !== null && age > 0) {
+      var day = new Date(L.posted + 'T12:00:00Z').toLocaleDateString('en-US', { timeZone: 'UTC', weekday: 'long', month: 'short', day: 'numeric' });
+      label.textContent = '// latest debate · ' + (age === 1 ? 'last night' : day);
+    }
     var body = block.querySelector('.debate-body');
     body.replaceChildren();
     body.append(el('span', 'debate-series mono', [L.series, L.pillar].filter(Boolean).join(' · ')));
