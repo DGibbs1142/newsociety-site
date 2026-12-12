@@ -513,7 +513,7 @@ async function fetchRelatedFashion(){
   const res = await fetch('/api/gnews?op=search&q=fashion&max=10');
   if(!res.ok) return [];
   const data = await res.json();
-  return (data.articles || [])
+  return fashionFirst(data.articles)
     .filter(a => a.title !== title)
     .slice(0, 4)
     .map(a => ({

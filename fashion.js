@@ -77,7 +77,7 @@ async function loadFashion(){
     if(res.status === 403 || res.status === 429) throw new Error('GNews usage limit reached');
     if(!res.ok) throw new Error(`${res.status} ${res.statusText}`);
     const data = await res.json();
-    const articles = (data.articles || []).map(mapGNewsArticle);
+    const articles = fashionFirst(data.articles).map(mapGNewsArticle);
     if(!articles.length) throw new Error('No articles returned');
     feedCache.save('fashion', articles.slice(0, 6));
     renderArticles(articles.slice(0, 6));
