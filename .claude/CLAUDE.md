@@ -102,6 +102,18 @@ Owner: Daniel. Live site: https://newsociety.netlify.app (Netlify site id
 - Pillar pages have a static "Our coverage" section (pillar-stories markers) written by
   build-stories.py, so add-issue.py refreshes it. It's for search: those pages were ~240 words.
 
+## Issue 10 and the safety net (Dec 12, 2026)
+- The Wednesday Dec 9 Issue 10 (PR #84) was never merged, so it never sent; #84 closed.
+  Issue 10 is now SUNDAY Dec 13 (PR #85, `issue-10-notes.md`), carrying over what was
+  still current. Heisman winner to be added Sat night before Daniel merges.
+  After it sends: add-issue.py, PR, merge, one deploy. Next: Issue 11 = Sunday Dec 20.
+- `.github/workflows/issue-merge-reminder.yml` (#86): twice a day (≈6-7 PM ET and 7-8 AM ET)
+  comments on any open PR that changes next-issue.json with an issue dated today/tomorrow
+  that isn't on main yet. GitHub emails Daniel. Never merges.
+- Debate block (#87, deployed Dec 12): labels by age ("last night", "Thursday, Dec 10") and
+  hides when `posted` is more than 3 days old. No debate posted since Dec 7 (#8, NBA Cup);
+  the posting routine seems stopped. Posting a new one to the `debates` branch brings it back.
+
 ## Things to know
 - Analytics: the Cloudflare Web Analytics beacon is on every page. Private
   dashboard: dash.cloudflare.com → Analytics & Logs → Web Analytics. Netlify
