@@ -115,6 +115,12 @@ Owner: Daniel. Live site: https://newsociety.netlify.app (Netlify site id
 - Debate block (#87, deployed Dec 12): labels by age ("last night", "Thursday, Dec 10") and
   hides when `posted` is more than 3 days old. No debate posted since Dec 7 (#8, NBA Cup);
   the posting routine seems stopped. Posting a new one to the `debates` branch brings it back.
+- Debates back (Dec 12): #9 (Celtics win the NBA Cup) was posted by hand that morning; debates.json
+  updated to #9. Cause of the gap: the evening slot was one-shot reminders and was never recreated
+  as a routine on Dec 5. New routine "NewSociety evening debate" (trig_01HFup4BpD6hF4PLCjEeb7Bf),
+  daily 6:13 PM ET, fresh session: skips if a debate already went up that day, otherwise picks,
+  verifies, renders (anim.cjs), posts via Chrome (Windsor IG fallback), updates PLAYBOOK §2,
+  debates.json and the HQ dashboard. Daniel must add the Windsor connector on the routine page.
 
 ## Things to know
 - Analytics: the Cloudflare Web Analytics beacon is on every page. Private

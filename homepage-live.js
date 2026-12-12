@@ -173,8 +173,6 @@ let homeLastTitles = null;
 let homeTimer = null;
 let homeLoading = false;
 
-const FASHION_WORDS = /fashion|runway|couture|designer|collection|gown|dress|outfit|look|style|wore|wears|model|beauty|vogue|met gala|chanel|dior|gucci|prada|vuitton|balenciaga|versace|hermès|hermes|sneaker/i;
-
 function newestArticle(articles){
   const list = (articles || []).filter(a => a && a.title);
   return list.sort((a, b) => (Date.parse(b.publishedAt) || 0) - (Date.parse(a.publishedAt) || 0))[0];

@@ -234,3 +234,13 @@ function renderFeedUnavailable(gridId, titleId, titleText, message){
   note.textContent = message || 'This feed is taking a break. Refresh in a few minutes and it should be back.';
   grid.appendChild(note);
 }
+
+// A plain "fashion" news search also returns sports and business stories that
+// only mention the word. Puts headlines that are about fashion first (keeping
+// the rest after them, so a thin day still fills the grid).
+const FASHION_WORDS = /fashion|runway|couture|designer|collection|gown|dress|outfit|look|style|wore|wears|model|beauty|vogue|met gala|chanel|dior|gucci|prada|vuitton|balenciaga|versace|hermès|hermes|sneaker/i;
+function fashionFirst(articles){
+  const list = (articles || []).filter(a => a && a.title);
+  const on = list.filter(a => FASHION_WORDS.test(a.title));
+  return on.concat(list.filter(a => !FASHION_WORDS.test(a.title)));
+}
