@@ -1,0 +1,68 @@
+# Newsletter safety net. The Apps Script autopilot sends whatever issue is in
+# integrations/google-sheets/next-issue.json on main at ~10 AM ET, but only if
+# its dateline is that day. An issue still waiting in an open PR never sends
+# (Issue 10 missed Wednesday, Dec 9 that way). Twice a day this checks:
+#   - an open PR changes next-issue.json and is dated today or tomorrow
+#     -> comments on the PR ("merge before 10 AM ET"), which emails the owner;
+#   - an issue dated today is on main -> nothing to do.
+# One comment per PR per day; it never merges anything.
+name: Newsletter merge reminder
+
+on:
+  schedule:
+    - cron: "0 23 * * *"   # about 6-7 PM ET, the evening before
+    - cron: "0 12 * * *"   # about 7-8 AM ET, the morning of
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write
+
+jobs:
+  remind:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const FILE = 'integrations/google-sheets/next-issue.json';
+            const fmt = d => new Intl.DateTimeFormat('en-US', {
+              timeZone: 'America/New_York', month: 'long', day: 'numeric', year: 'numeric'
+            }).format(d);                                   // "December 9, 2026"
+            const today = fmt(new Date());
+            const tomorrow = fmt(new Date(Date.now() + 24 * 3600 * 1000));
+            const dayOf = issue => String(issue.dateline || '').replace(/^[A-Za-z]+,\s*/, '').trim();
+            const { owner, repo } = context.repo;
+
+            async function issueAt(ref) {
+              try {
+                const { data } = await github.rest.repos.getContent({ owner, repo, path: FILE, ref });
+                return JSON.parse(Buffer.from(data.content, 'base64').toString('utf8'));
+              } catch (e) { return null; }
+            }
+
+            const onMain = await issueAt('main');
+            core.info(`main: Issue ${onMain && onMain.number}, ${onMain && onMain.dateline}`);
+
+            const prs = await github.paginate(github.rest.pulls.list, { owner, repo, state: 'open', per_page: 50 });
+            for (const pr of prs) {
+              const files = await github.paginate(github.rest.pulls.listFiles, { owner, repo, pull_number: pr.number, per_page: 100 });
+              if (!files.some(f => f.filename === FILE)) continue;
+              const issue = await issueAt(pr.head.sha);
+              if (!issue) continue;
+              const day = dayOf(issue);
+              if (day !== today && day !== tomorrow) continue;
+              if (onMain && dayOf(onMain) === day && onMain.number === issue.number) continue; // already on main
+
+              const marker = `<!-- merge-reminder ${today} -->`;
+              const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number: pr.number, per_page: 100 });
+              if (comments.some(c => (c.body || '').includes(marker))) continue;
+
+              const when = day === today ? 'today' : 'tomorrow';
+              const body = `${marker}\n**Newsletter reminder:** Issue ${issue.number} is dated ${issue.dateline}. ` +
+                `The autopilot sends it at about 10 AM ET ${when} only if this PR is merged first. ` +
+                `Main currently holds Issue ${onMain ? onMain.number + ' (' + onMain.dateline + ')' : '(unreadable)'}, which will not send ${when}.`;
+              await github.rest.issues.createComment({ owner, repo, issue_number: pr.number, body });
+              core.info(`Reminded on #${pr.number}`);
+            }
