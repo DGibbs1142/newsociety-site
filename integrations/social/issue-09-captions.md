@@ -1,5 +1,10 @@
 # Issue 09 social posts (cards + Reels)
 
+RETIRED Dec 4: this kit was for the Nov 29 Issue 09, which never sent. Issue 09
+was rewritten for Dec 6 with different stories. Do not post anything below.
+Only the Anime (Witch on the Holy Night) Reel went up, as a standalone post on
+Dec 4: https://www.instagram.com/reel/Dgg0jBYR19a/
+
 UPDATED Nov 27 (merged issue, sends Sun Nov 29). Sports and Fashion now have NEW
 cards (Bears comeback, Fashion Awards). Skip Pop culture: its $21M previews line is
 stale, and another session posted the $120M opening on Nov 23.
