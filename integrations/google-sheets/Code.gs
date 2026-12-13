@@ -410,7 +410,7 @@ function followMessage_(email, data) {
   const lines = [
     "You're on the list for the NewSociety launch party.",
     '',
-    "The date and venue are almost locked. You'll get them by email before they go public, and our socials are where you'll see everything around it: first looks at the venue, and what we're into every day.",
+    "Plans are in the works. You'll get the date and venue by email before they go public, and our socials are where you'll see everything around it: first looks at the venue, and what we're into every day.",
     '',
     'Follow along:',
     SOCIALS.map(function (s) { return s[0] + ' ' + s[1] + ': ' + s[2]; }).join('\n'),
@@ -440,7 +440,7 @@ function followMessage_(email, data) {
     '<div style="font-family:Helvetica,Arial,sans-serif;max-width:520px;margin:0 auto;padding:32px 24px;background:#0a0a0c;color:#f4f3ef;">' +
     '<p style="font:12px/1.4 Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;color:#8470ff;margin:0 0 16px;">NewSociety Live</p>' +
     '<h1 style="font-size:28px;line-height:1.1;text-transform:uppercase;margin:0 0 20px;">You\'re on the list, ' + esc(firstName) + '.</h1>' +
-    p('Thanks for signing up for the NewSociety launch party. The date and venue are almost locked. You\'ll get them by email before they go public, and our socials are where you\'ll see everything around it: first looks at the venue, and what we\'re into every day.') +
+    p('Thanks for signing up for the NewSociety launch party. Plans are in the works. You\'ll get the date and venue by email before they go public, and our socials are where you\'ll see everything around it: first looks at the venue, and what we\'re into every day.') +
     p('<strong style="color:#f4f3ef;">Follow along so you don\'t miss it:</strong>', 'margin-bottom:6px;') +
     '<table role="presentation" style="border-collapse:collapse;margin:0 0 22px;">' + SOCIALS.map(social).join('') + '</table>' +
     p('Every day we cover what everyone\'s about to be talking about: sports, music, anime, pop culture and fashion, fast and with an actual opinion.') +
@@ -613,39 +613,39 @@ function welcomeMessage_(email) {
 // second run only reaches people who joined since, and nobody is sent the
 // same issue twice.
 const NEWSLETTER_ISSUE = {
-  number: 9,
-  dateline: 'Sunday, December 6, 2026',
-  subject: 'The Week in Culture — Selection Sunday, Chanel’s big night in London, and 30 weeks of “Choosin’ Texas”',
-  intro: 'We went quiet for a few Sundays, so this one catches you up: the College Football Playoff field drops today, fashion handed out its biggest awards, the year-end charts are in, and New York’s parade turned 100 two days late.',
+  number: 10,
+  dateline: 'Sunday, December 13, 2026',
+  subject: 'The Week in Culture — Jeremiah Smith wins the Heisman, GTA VI sweeps The Game Awards, and Dunesday is Thursday',
+  intro: 'Big week: Jeremiah Smith won the Heisman last night, GTA VI swept the games world’s biggest night and topped the albums chart, Mariah took back the Hot 100, and the two biggest movies of the year open on the same day this week.',
   blocks: [
     {
       tag: 'Sports', page: 'sports.html', color: '#4fb3a9',
-      head: 'Selection Sunday: the 12-team field drops at noon.',
-      body: 'The committee reveals the College Football Playoff bracket today from noon to 3 p.m. ET on ESPN. Going into the conference title games, its top five was Georgia (11-1), Utah (12-0, the only unbeaten team in that group), Texas (10-2), Notre Dame (11-1) and Tennessee (10-2). UCLA fell from No. 9 to No. 14 and lost the Big Ten title game to No. 11 Indiana, 31-21, on Saturday. Closer to home, the Knicks are in a funk: six straight wins, then four straight losses, the last 114-103 at a Milwaukee team that is 5-18.'
-    },
-    {
-      tag: 'Fashion', page: 'fashion.html', color: '#b58cff',
-      head: 'Chanel’s Matthieu Blazy is Designer of the Year.',
-      body: 'At the Fashion Awards at London’s Royal Albert Hall on Monday, hosted by Ncuti Gatwa, Blazy took the top prize for his work at Chanel. Louise Trotter won British Womenswear Designer of the Year for Bottega Veneta, Simone Rocha won British Menswear Designer of the Year, Conner Ives took the Vanguard award and Awar Odhiang was named Model of the Year. Yohji Yamamoto received the Outstanding Achievement award, and George Michael was honoured with a posthumous Special Recognition award, accepted by Kate Moss.'
-    },
-    {
-      tag: 'Music', page: 'music.html', color: '#5aa0e8',
-      head: '“Choosin’ Texas” is the song of the year, officially.',
-      body: 'Billboard’s year-end charts are out, and Ella Langley’s “Choosin’ Texas” is the No. 1 Hot 100 song of 2026. It also topped Apple Music’s global songs chart for the year, and this week it logged a 30th week at No. 1 on the Hot 100. Taylor Swift was Billboard’s Top Artist for a record fifth time, and Morgan Wallen’s “I’m the Problem” was the year’s top album.'
-    },
-    {
-      tag: 'Anime', page: 'anime.html', color: '#e0679a',
-      head: 'Black Clover is back, and it is landing.',
-      body: 'Season 2 premiered on October 3, five years after the first series wrapped at 170 episodes, with a new director, Ayataka Tanemura, taking over from Tatsuya Yoshihara at Studio Pierrot. Episode 3 hit a 9.6 on IMDb and topped an early-fall ranking of the season’s best-rated episodes, and new episodes are streaming on Crunchyroll. Our anime debate this week: is it the anime of the fall, or does Overgeared take it?'
+      head: 'Jeremiah Smith wins the Heisman. Now the playoff.',
+      body: 'Ohio State receiver Jeremiah Smith won the Heisman last night in New York, the first Buckeye to win it since Troy Smith in 2006 and the first full-time wide receiver since DeVonta Smith in 2020. Utah quarterback Devon Dampier finished second, ahead of Wake Forest’s Gio Lopez and Miami’s Darian Mensah, the two quarterbacks from last week’s ACC title game. Lopez’s Demon Deacons beat Mensah’s Hurricanes 34-31 for their first ACC title since 2006 and earned the No. 4 seed and a bye. The playoff starts Friday: Indiana at BYU (8 p.m. ET), then Saturday, Iowa at Tennessee (noon), Boise State at Texas (3:30) and Texas Tech at Miami (7:30). Which first-round game are you watching?'
     },
     {
       tag: 'Pop culture', page: 'pop-culture.html', color: '#e3a34b',
-      head: 'The Macy’s parade turned 100, two days late.',
-      body: 'A nor’easter pushed the 100th Macy’s Thanksgiving Day Parade from Thursday to Saturday, the first postponement in its history. When it stepped off on Central Park West it brought a record 100 inflatables, including seven new balloons such as Bluey, Hello Kitty and Underdog, with RAYE kicking things off. Worth the wait.'
+      head: 'GTA VI swept The Game Awards.',
+      body: 'Grand Theft Auto VI won Game of the Year on Thursday in Los Angeles, one of eight awards it took home, less than a month after it came out on November 19. And Thursday is Dunesday: Avengers: Doomsday and Dune: Part Three both open December 18. Earlier in the week, the Golden Globe nominations put Christopher Nolan’s The Odyssey in front with nine.'
+    },
+    {
+      tag: 'Music', page: 'music.html', color: '#5aa0e8',
+      head: 'Mariah ended the “Choosin’ Texas” run.',
+      body: '“All I Want for Christmas Is You” is back at No. 1 on the Hot 100, its 23rd week on top, ending Ella Langley’s 30-week reign with “Choosin’ Texas,” Billboard’s song of the year. Over on the albums chart, Grand Theft Auto VI: The Album held No. 1 for a second week, after becoming the first video game soundtrack ever to top the Billboard 200. Holiday albums from Bing Crosby and Michael Bublé are climbing fast behind it.'
+    },
+    {
+      tag: 'Anime', page: 'anime.html', color: '#e0679a',
+      head: 'Remembering Jun Maeda.',
+      body: 'The writer and composer behind Kanon, Air, Clannad, Angel Beats! and Charlotte has died at 51. His studio, Key’s parent company Visual Arts, announced on Tuesday that he died on November 28 of pharyngeal cancer, which it had disclosed in October; the funeral was held privately. If you cried at an anime in the 2000s, there is a good chance he wrote it. Looking ahead: Hirayasumi, the slice-of-life manga about a 29-year-old who inherits a Tokyo house, premieres January 9 on Netflix with a Gen Hoshino opening.'
+    },
+    {
+      tag: 'Fashion', page: 'fashion.html', color: '#b58cff',
+      head: 'McQueen has a new creative director.',
+      body: 'Kering named Virginia Burlina creative director of Alexander McQueen. The Italian designer comes from Maison Margiela, where she has been head of design since 2025, after stints at Loewe and Acne Studios; it is her first creative director job, and she replaces Seán McGirr, who left in October. The same week, Chanel’s Matthieu Blazy, fresh off Designer of the Year, took his Métiers d’art show to Rome’s Palazzo Farnese.'
     }
   ],
-  live: 'Launch party incoming. The date and venue are almost locked, and this list hears first.',
-  liveRsvp: 'You’re on the launch party list. The date and venue are almost locked, and you’ll hear first.',
+  live: 'Launch party plans are in the works. This list hears first.',
+  liveRsvp: 'You’re on the launch party list. Plans are in the works, and you’ll hear first.',
   closer: 'What do you want more of? Hit reply. We read every one.'
 };
 
