@@ -77,6 +77,9 @@ runs anything by hand.
 - **One-time setup (Daniel):** paste this `Code.gs` into Apps Script once more,
   choose `installSundaySend` in the function dropdown, click Run, and Allow.
   Running it again replaces the trigger rather than adding a second.
+- **Catch-up (Dec 13):** `installSundaySend` also sets a ~1 PM ET `sendCatchUp` check. If
+  today's issue was merged after the 10 AM check, it sends then; otherwise it does
+  nothing and emails nobody. Re-run `installSundaySend` once after pasting to add it.
 - **Each week (Claude):** write the issue in `Code.gs` (or a draft), run
   `python3 integrations/google-sheets/set-next-issue.py [draft.js]` to refresh
   `next-issue.json`, open a PR, and get it merged **before Sunday 10 AM ET**.
