@@ -410,7 +410,7 @@ function followMessage_(email, data) {
   const lines = [
     "You're on the list for the NewSociety launch party.",
     '',
-    "The date and venue are almost locked. You'll get them by email before they go public, and our socials are where you'll see everything around it: first looks at the venue, and what we're into every day.",
+    "Plans are in the works. You'll get the date and venue by email before they go public, and our socials are where you'll see everything around it: first looks at the venue, and what we're into every day.",
     '',
     'Follow along:',
     SOCIALS.map(function (s) { return s[0] + ' ' + s[1] + ': ' + s[2]; }).join('\n'),
@@ -440,7 +440,7 @@ function followMessage_(email, data) {
     '<div style="font-family:Helvetica,Arial,sans-serif;max-width:520px;margin:0 auto;padding:32px 24px;background:#0a0a0c;color:#f4f3ef;">' +
     '<p style="font:12px/1.4 Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;color:#8470ff;margin:0 0 16px;">NewSociety Live</p>' +
     '<h1 style="font-size:28px;line-height:1.1;text-transform:uppercase;margin:0 0 20px;">You\'re on the list, ' + esc(firstName) + '.</h1>' +
-    p('Thanks for signing up for the NewSociety launch party. The date and venue are almost locked. You\'ll get them by email before they go public, and our socials are where you\'ll see everything around it: first looks at the venue, and what we\'re into every day.') +
+    p('Thanks for signing up for the NewSociety launch party. Plans are in the works. You\'ll get the date and venue by email before they go public, and our socials are where you\'ll see everything around it: first looks at the venue, and what we\'re into every day.') +
     p('<strong style="color:#f4f3ef;">Follow along so you don\'t miss it:</strong>', 'margin-bottom:6px;') +
     '<table role="presentation" style="border-collapse:collapse;margin:0 0 22px;">' + SOCIALS.map(social).join('') + '</table>' +
     p('Every day we cover what everyone\'s about to be talking about: sports, music, anime, pop culture and fashion, fast and with an actual opinion.') +
@@ -615,13 +615,13 @@ function welcomeMessage_(email) {
 const NEWSLETTER_ISSUE = {
   number: 10,
   dateline: 'Sunday, December 13, 2026',
-  subject: 'The Week in Culture — Heisman night, GTA VI sweeps The Game Awards, and Dunesday is Thursday',
-  intro: 'Big week: the Heisman went out last night, GTA VI swept the games world’s biggest night and topped the albums chart, Mariah took back the Hot 100, and the two biggest movies of the year open on the same day this week.',
+  subject: 'The Week in Culture — Jeremiah Smith wins the Heisman, GTA VI sweeps The Game Awards, and Dunesday is Thursday',
+  intro: 'Big week: Jeremiah Smith won the Heisman last night, GTA VI swept the games world’s biggest night and topped the albums chart, Mariah took back the Hot 100, and the two biggest movies of the year open on the same day this week.',
   blocks: [
     {
       tag: 'Sports', page: 'sports.html', color: '#4fb3a9',
-      head: 'Heisman night, then the playoff.',
-      body: 'Four finalists went to New York for Saturday night’s Heisman: Ohio State receiver Jeremiah Smith, Utah quarterback Devon Dampier, and the two quarterbacks from last week’s ACC title game, Wake Forest’s Gio Lopez and Miami’s Darian Mensah. Lopez’s Demon Deacons beat Mensah’s Hurricanes 34-31 for their first ACC title since 2006 and earned the No. 4 seed and a bye. The playoff starts Friday: Indiana at BYU (8 p.m. ET), then Saturday, Iowa at Tennessee (noon), Boise State at Texas (3:30) and Texas Tech at Miami (7:30). Which first-round game are you watching?'
+      head: 'Jeremiah Smith wins the Heisman. Now the playoff.',
+      body: 'Ohio State receiver Jeremiah Smith won the Heisman last night in New York, the first Buckeye to win it since Troy Smith in 2006 and the first full-time wide receiver since DeVonta Smith in 2020. Utah quarterback Devon Dampier finished second, ahead of Wake Forest’s Gio Lopez and Miami’s Darian Mensah, the two quarterbacks from last week’s ACC title game. Lopez’s Demon Deacons beat Mensah’s Hurricanes 34-31 for their first ACC title since 2006 and earned the No. 4 seed and a bye. The playoff starts Friday: Indiana at BYU (8 p.m. ET), then Saturday, Iowa at Tennessee (noon), Boise State at Texas (3:30) and Texas Tech at Miami (7:30). Which first-round game are you watching?'
     },
     {
       tag: 'Pop culture', page: 'pop-culture.html', color: '#e3a34b',
@@ -644,8 +644,8 @@ const NEWSLETTER_ISSUE = {
       body: 'Kering named Virginia Burlina creative director of Alexander McQueen. The Italian designer comes from Maison Margiela, where she has been head of design since 2025, after stints at Loewe and Acne Studios; it is her first creative director job, and she replaces Seán McGirr, who left in October. The same week, Chanel’s Matthieu Blazy, fresh off Designer of the Year, took his Métiers d’art show to Rome’s Palazzo Farnese.'
     }
   ],
-  live: 'Launch party incoming. The date and venue are almost locked, and this list hears first.',
-  liveRsvp: 'You’re on the launch party list. The date and venue are almost locked, and you’ll hear first.',
+  live: 'Launch party plans are in the works. This list hears first.',
+  liveRsvp: 'You’re on the launch party list. Plans are in the works, and you’ll hear first.',
   closer: 'What do you want more of? Hit reply. We read every one.'
 };
 

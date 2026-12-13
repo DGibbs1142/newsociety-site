@@ -6,7 +6,13 @@ Dec 6) and carries over the stories from that draft that are still current.
 Researched Friday, December 11. Every fact was confirmed in two or more sources
 (search results; direct page fetches are blocked from the drafting environment).
 
-## Sports: Heisman night, then the playoff
+## Sports: Jeremiah Smith wins the Heisman. Now the playoff
+- Winner (Sat Dec 12, New York): Jeremiah Smith, Ohio State WR. 2nd Devon Dampier (Utah),
+  3rd Gio Lopez (Wake Forest), 4th Darian Mensah (Miami). First Ohio State winner since Troy
+  Smith (2006); first full-time WR since DeVonta Smith (2020). Sources: NCAA.com
+  (ncaa.com/news/football/article/2026-12-12/ohio-states-jeremiah-smith-wins-2026-heisman-trophy),
+  Yahoo Sports, Bleacher Report voting results. Left out: program win count and the overall
+  recipient number (sources disagree: 7th vs 8th, 91st vs 92nd).
 - Heisman finalists (named Dec 7): Jeremiah Smith (WR, Ohio State), Devon Dampier
   (QB, Utah), Gio Lopez (QB, Wake Forest), Darian Mensah (QB, Miami). Ceremony
   Sat Dec 12, 7 p.m. ET, ABC, New York. Fox Sports, SI, Fubo, GSM Global News,
@@ -58,6 +64,7 @@ Researched Friday, December 11. Every fact was confirmed in two or more sources
   Year (Nov 30). AP, SCMP, Haute Living; Issue 09 sources.
 
 ## Cut (one source or conflicting)
+- Launch party "almost locked" line (repeated since Issue 07): softened to "plans are in the works" at Daniel's call, Dec 12.
 - Prada Group renamed "1913 Group" (not confirmed).
 - A Resident Evil anime anthology announced at The Game Awards (not confirmed).
 - Langley's new Hot 100 position (No. 7 vs No. 8).

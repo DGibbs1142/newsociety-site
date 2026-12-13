@@ -1,15 +1,15 @@
 {
   "number": 10,
   "dateline": "Sunday, December 13, 2026",
-  "subject": "The Week in Culture — Heisman night, GTA VI sweeps The Game Awards, and Dunesday is Thursday",
-  "intro": "Big week: the Heisman went out last night, GTA VI swept the games world’s biggest night and topped the albums chart, Mariah took back the Hot 100, and the two biggest movies of the year open on the same day this week.",
+  "subject": "The Week in Culture — Jeremiah Smith wins the Heisman, GTA VI sweeps The Game Awards, and Dunesday is Thursday",
+  "intro": "Big week: Jeremiah Smith won the Heisman last night, GTA VI swept the games world’s biggest night and topped the albums chart, Mariah took back the Hot 100, and the two biggest movies of the year open on the same day this week.",
   "blocks": [
     {
       "tag": "Sports",
       "page": "sports.html",
       "color": "#4fb3a9",
-      "head": "Heisman night, then the playoff.",
-      "body": "Four finalists went to New York for Saturday night’s Heisman: Ohio State receiver Jeremiah Smith, Utah quarterback Devon Dampier, and the two quarterbacks from last week’s ACC title game, Wake Forest’s Gio Lopez and Miami’s Darian Mensah. Lopez’s Demon Deacons beat Mensah’s Hurricanes 34-31 for their first ACC title since 2006 and earned the No. 4 seed and a bye. The playoff starts Friday: Indiana at BYU (8 p.m. ET), then Saturday, Iowa at Tennessee (noon), Boise State at Texas (3:30) and Texas Tech at Miami (7:30). Which first-round game are you watching?"
+      "head": "Jeremiah Smith wins the Heisman. Now the playoff.",
+      "body": "Ohio State receiver Jeremiah Smith won the Heisman last night in New York, the first Buckeye to win it since Troy Smith in 2006 and the first full-time wide receiver since DeVonta Smith in 2020. Utah quarterback Devon Dampier finished second, ahead of Wake Forest’s Gio Lopez and Miami’s Darian Mensah, the two quarterbacks from last week’s ACC title game. Lopez’s Demon Deacons beat Mensah’s Hurricanes 34-31 for their first ACC title since 2006 and earned the No. 4 seed and a bye. The playoff starts Friday: Indiana at BYU (8 p.m. ET), then Saturday, Iowa at Tennessee (noon), Boise State at Texas (3:30) and Texas Tech at Miami (7:30). Which first-round game are you watching?"
     },
     {
       "tag": "Pop culture",
@@ -40,7 +40,7 @@
       "body": "Kering named Virginia Burlina creative director of Alexander McQueen. The Italian designer comes from Maison Margiela, where she has been head of design since 2025, after stints at Loewe and Acne Studios; it is her first creative director job, and she replaces Seán McGirr, who left in October. The same week, Chanel’s Matthieu Blazy, fresh off Designer of the Year, took his Métiers d’art show to Rome’s Palazzo Farnese."
     }
   ],
-  "live": "Launch party incoming. The date and venue are almost locked, and this list hears first.",
-  "liveRsvp": "You’re on the launch party list. The date and venue are almost locked, and you’ll hear first.",
+  "live": "Launch party plans are in the works. This list hears first.",
+  "liveRsvp": "You’re on the launch party list. Plans are in the works, and you’ll hear first.",
   "closer": "What do you want more of? Hit reply. We read every one."
 }
