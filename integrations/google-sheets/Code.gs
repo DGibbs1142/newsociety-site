@@ -613,35 +613,35 @@ function welcomeMessage_(email) {
 // second run only reaches people who joined since, and nobody is sent the
 // same issue twice.
 const NEWSLETTER_ISSUE = {
-  number: 10,
-  dateline: 'Sunday, December 13, 2026',
-  subject: 'The Week in Culture — Jeremiah Smith wins the Heisman, GTA VI sweeps The Game Awards, and Dunesday is Thursday',
-  intro: 'Big week: Jeremiah Smith won the Heisman last night, GTA VI swept the games world’s biggest night and topped the albums chart, Mariah took back the Hot 100, and the two biggest movies of the year open on the same day this week.',
+  number: 11,
+  dateline: 'Sunday, December 20, 2026',
+  subject: 'The Week in Culture — Indiana is out, Doomsday breaks the opening-day record, and Armani sells to L’Oréal',
+  intro: 'Five days to Christmas: the defending champs are out of the playoff, Avengers: Doomsday had the biggest opening day ever, Mariah is still No. 1, Jump Festa set the 2027 anime calendar, and Armani picked its first outside owners.',
   blocks: [
     {
       tag: 'Sports', page: 'sports.html', color: '#4fb3a9',
-      head: 'Jeremiah Smith wins the Heisman. Now the playoff.',
-      body: 'Ohio State receiver Jeremiah Smith won the Heisman last night in New York, the first Buckeye to win it since Troy Smith in 2006 and the first full-time wide receiver since DeVonta Smith in 2020. Utah quarterback Devon Dampier finished second, ahead of Wake Forest’s Gio Lopez and Miami’s Darian Mensah, the two quarterbacks from last week’s ACC title game. Lopez’s Demon Deacons beat Mensah’s Hurricanes 34-31 for their first ACC title since 2006 and earned the No. 4 seed and a bye. The playoff starts Friday: Indiana at BYU (8 p.m. ET), then Saturday, Iowa at Tennessee (noon), Boise State at Texas (3:30) and Texas Tech at Miami (7:30). Which first-round game are you watching?'
+      head: 'The defending champs are out.',
+      body: 'BYU beat Indiana 31-21 in Provo on Friday night, ending the Hoosiers’ title defense in the first round. Saturday went down to the wire: No. 11 Iowa won 25-24 at Tennessee, Miami outlasted Texas Tech 35-33 in double overtime, and Texas rolled past Boise State 44-18. Next up are the quarterfinals, where Wake Forest and the other top four seeds finally take the field. Who’s your pick to win it all?'
     },
     {
       tag: 'Pop culture', page: 'pop-culture.html', color: '#e3a34b',
-      head: 'GTA VI swept The Game Awards.',
-      body: 'Grand Theft Auto VI won Game of the Year on Thursday in Los Angeles, one of eight awards it took home, less than a month after it came out on November 19. And Thursday is Dunesday: Avengers: Doomsday and Dune: Part Three both open December 18. Earlier in the week, the Golden Globe nominations put Christopher Nolan’s The Odyssey in front with nine.'
+      head: 'Doomsday broke the opening-day record.',
+      body: 'Avengers: Doomsday made $180 million on Friday, the biggest opening day ever, passing the $168 million record Spider-Man: Brand New Day set. Saturday’s numbers had it on pace for the biggest opening weekend of all time, $370 million-plus. Dune: Part Three, out the same day, was headed for around $80 million, a strong No. 2. The official weekend totals land later today. Did you go Doomsday or Dune?'
     },
     {
       tag: 'Music', page: 'music.html', color: '#5aa0e8',
-      head: 'Mariah ended the “Choosin’ Texas” run.',
-      body: '“All I Want for Christmas Is You” is back at No. 1 on the Hot 100, its 23rd week on top, ending Ella Langley’s 30-week reign with “Choosin’ Texas,” Billboard’s song of the year. Over on the albums chart, Grand Theft Auto VI: The Album held No. 1 for a second week, after becoming the first video game soundtrack ever to top the Billboard 200. Holiday albums from Bing Crosby and Michael Bublé are climbing fast behind it.'
+      head: 'Mariah, week 24.',
+      body: '“All I Want for Christmas Is You” held No. 1 on the Hot 100 for a 24th week, with Wham!’s “Last Christmas” up to No. 2 and “Jingle Bell Rock” at No. 3. Five days to Christmas, the whole top of the chart is holiday music. Which one is on repeat at your place, and which one would you ban?'
     },
     {
       tag: 'Anime', page: 'anime.html', color: '#e0679a',
-      head: 'Remembering Jun Maeda.',
-      body: 'The writer and composer behind Kanon, Air, Clannad, Angel Beats! and Charlotte has died at 51. His studio, Key’s parent company Visual Arts, announced on Tuesday that he died on November 28 of pharyngeal cancer, which it had disclosed in October; the funeral was held privately. If you cried at an anime in the 2000s, there is a good chance he wrote it. Looking ahead: Hirayasumi, the slice-of-life manga about a 29-year-old who inherits a Tokyo house, premieres January 9 on Netflix with a Gen Hoshino opening.'
+      head: 'Jump Festa set the 2027 calendar.',
+      body: 'Jump Festa in Chiba this weekend came with a pile of 2027 dates: Jujutsu Kaisen season 4 returns in October, a World Trigger reboot arrives the same month, and a fifth My Hero Academia movie is on the way. Which one are you counting down to?'
     },
     {
       tag: 'Fashion', page: 'fashion.html', color: '#b58cff',
-      head: 'McQueen has a new creative director.',
-      body: 'Kering named Virginia Burlina creative director of Alexander McQueen. The Italian designer comes from Maison Margiela, where she has been head of design since 2025, after stints at Loewe and Acne Studios; it is her first creative director job, and she replaces Seán McGirr, who left in October. The same week, Chanel’s Matthieu Blazy, fresh off Designer of the Year, took his Métiers d’art show to Rome’s Palazzo Farnese.'
+      head: 'Armani picked its first outside owners.',
+      body: 'Giorgio Armani’s plan for his house is in motion. His foundation is selling 15% of the Armani Group, as his will laid out: L’Oréal takes 10% and a board seat, the Armani heirs 3% and EssilorLuxottica 2%. It is only the first step. Three to five years after his death, the will calls for a much bigger sale to the same buyer or a stock market listing.'
     }
   ],
   live: 'Launch party plans are in the works. This list hears first.',
