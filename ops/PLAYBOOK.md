@@ -55,3 +55,12 @@ After every new debate post AND every results card, update debates.json on the `
 
 ## 9. Question-first hook (Danny approved Dec 3, from the weekly review)
 anim.cjs now opens every card with the debate question in huge type for ~1.2s (label above it), then the usual card plays (video is ~9.2s). It defaults to q's text up to the first "?"; set cfg.hook to a custom short line (≤ ~4 words reads best, e.g. "WHO WINS IT ALL?") or hook:false to turn it off (use false for results cards if the question reads oddly). Old template saved as anim.v1.cjs. Goal: cut the 59-82% three-second skip rate; compare skip rate and avg watch in next Sunday's review. IG cover: thumb_offset ~7500 (final card), not the hook frame.
+
+## 10. Sunday-email CTA in every caption (Danny approved Dec 20)
+Why: the newsletter has no outside subscribers (Netlify: 3 signups since Sept, all Danny's own). Every post points people at the Sunday email. Applies to debates, results cards and news Reels.
+- TikTok: last line of the caption is "Get the 5 stories that mattered, every Sunday: link in bio." (the bio links /links).
+- YouTube Shorts: last line of the description is "Get the 5 stories that mattered, every Sunday: https://newsociety.netlify.app/links".
+- Instagram: the bio can't link netlify.app yet (needs a custom domain), so the last line is "Get the 5 stories that mattered, every Sunday: newsociety.netlify.app/links". Switch to "link in bio" once a custom domain is in the bio.
+- X: add "Sunday email: newsociety.netlify.app/links" only if it fits; never cut the question to make room.
+- The pinned vote comment stays the vote line; no CTA there.
+- Track it: in the weekly review, note the Netlify "newsletter" form submission_count (Netlify MCP get-forms-for-project; 3 on Dec 20).
