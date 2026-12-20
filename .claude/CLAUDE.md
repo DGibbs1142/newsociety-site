@@ -84,8 +84,8 @@ Owner: Daniel. Live site: https://newsociety.netlify.app (Netlify site id
   `/links` (TikTok and X now; Instagram needs a custom domain first).
 
 - Issue 09 SENT Sun Dec 6 (afternoon), via sundaySend() after Daniel pasted the autopilot
-  Code.gs (the morning attempt had not sent). Already archived on the site (#77). Issue 10 = WEDNESDAY Dec 9 (short midweek
-  catch-up), Issue 11 = Sunday Dec 13, then weekly. Each must be on GitHub main
+  Code.gs (the morning attempt had not sent). Already archived on the site (#77). The planned Wed Dec 9 Issue 10
+  never sent; Issue 10 went to Sunday Dec 13, then weekly on Sundays. Each must be on GitHub main
   (set-next-issue.py) before 10 AM ET on its day.
 - Issue 09 REWRITTEN Dec 3 for Sun Dec 6 (PR "Issue 09 for Sunday, December 6"): the Nov 29 version never sent
   (Newsletter tab only has an "Issue 06 sent" stamp), so the number stays 9 with fresh content.
@@ -121,6 +121,14 @@ Owner: Daniel. Live site: https://newsociety.netlify.app (Netlify site id
   daily 6:13 PM ET, fresh session: skips if a debate already went up that day, otherwise picks,
   verifies, renders (anim.cjs), posts via Chrome (Windsor IG fallback), updates PLAYBOOK §2,
   debates.json and the HQ dashboard. Daniel must add the Windsor connector on the routine page.
+
+## Issue 10 sent day (Dec 13, 2026)
+- Issue 10 (Heisman winner Jeremiah Smith added Sat night) was merged at 10:01 AM ET Sun,
+  right at the 10 AM check, so it may have missed it. Fix in PR "1 PM catch-up send":
+  `sendCatchUp()` at ~1 PM ET sends today's issue if anyone is still unsent; silent otherwise.
+  Daniel must paste Code.gs and run installSundaySend once. Launch-party line softened to
+  "plans are in the works" everywhere (Daniel, Dec 12). Next: Issue 11 = Sunday Dec 20,
+  merged by Saturday night.
 
 ## Things to know
 - Analytics: the Cloudflare Web Analytics beacon is on every page. Private

@@ -698,7 +698,8 @@ function sundaySend() {
     if (Utilities.formatDate(new Date(), SEND_TZ, 'EEEE') !== 'Sunday') return { sent: 0, reason: 'not today' };
     MailApp.sendEmail(me, 'NewSociety: no newsletter sent today',
       'The Sunday send ran, but the issue ready on GitHub (Issue ' + num + ', ' + issue.dateline +
-      ') is not dated today, so nothing went out. Ask Claude to get this week\'s issue ready, then run sundaySend() in Apps Script.');
+      ') is not dated today, so nothing went out. If today\'s issue gets merged on GitHub before about 1 PM ET, ' +
+      'a catch-up check sends it on its own. Otherwise ask Claude to get it ready, then run sundaySend() in Apps Script.');
     return { sent: 0, reason: 'not today' };
   }
   const a = sendNewsletter();
@@ -718,11 +719,30 @@ function sundaySend() {
 // it again just replaces the old trigger, never adds a second.
 function installSundaySend() {
   ScriptApp.getProjectTriggers().forEach(function (t) {
-    if (t.getHandlerFunction() === 'sundaySend') ScriptApp.deleteTrigger(t);
+    const f = t.getHandlerFunction();
+    if (f === 'sundaySend' || f === 'sendCatchUp') ScriptApp.deleteTrigger(t);
   });
   ScriptApp.newTrigger('sundaySend').timeBased().everyDays(1)
     .atHour(10).nearMinute(0).inTimezone(SEND_TZ).create();
-  console.log('Daily check set: around 10 AM Eastern, sends any issue dated that day.');
+  ScriptApp.newTrigger('sendCatchUp').timeBased().everyDays(1)
+    .atHour(13).nearMinute(0).inTimezone(SEND_TZ).create();
+  console.log('Daily checks set: around 10 AM Eastern (sends any issue dated that day) and a ' +
+    '1 PM catch-up (sends it if it was merged after the 10 AM check). Silent when nothing is due.');
+}
+
+// Runs around 1 PM ET. Covers an issue merged on GitHub just after the 10 AM
+// check: if today's issue still has unsent subscribers or RSVP guests, it runs
+// sundaySend(). Otherwise it does nothing and emails nobody. Each person is
+// stamped when their copy goes out, so nobody ever gets an issue twice.
+function sendCatchUp() {
+  const issue = currentIssue_();
+  if (!issueIsForToday_(issue)) return { sent: 0, reason: 'not today' };
+  if (MailApp.getRemainingDailyQuota() <= CONFIRMATION_QUOTA_FLOOR) return { sent: 0, reason: 'quota' };
+  const header = newsletterHeader_();
+  const subs = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(FORMS.newsletter.tab);
+  const waiting = (subs ? newsletterRecipients_(subs, header).length : 0) + rsvpNewsletterRecipients_().length;
+  if (!waiting) return { sent: 0, reason: 'already sent' };
+  return sundaySend();
 }
 
 function newsletterHeader_() {
