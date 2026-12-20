@@ -130,6 +130,12 @@ Owner: Daniel. Live site: https://newsociety.netlify.app (Netlify site id
   "plans are in the works" everywhere (Daniel, Dec 12). Next: Issue 11 = Sunday Dec 20,
   merged by Saturday night.
 
+## Issue 11 (Dec 20, 2026)
+- Nobody wrote Issue 11 before Sunday (no session ran Sat), so the 10 AM check sent nothing.
+  Written Sun morning (#91, `issue-11-notes.md`), merged 10:56, Daniel ran sundaySend: SENT Dec 20.
+  Archived in PR "Archive Issue 11". A scheduled reminder now fires each Saturday afternoon to
+  write the next issue. Next: Issue 12 = Sunday Dec 27.
+
 ## Things to know
 - Analytics: the Cloudflare Web Analytics beacon is on every page. Private
   dashboard: dash.cloudflare.com → Analytics & Logs → Web Analytics. Netlify
