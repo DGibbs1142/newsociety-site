@@ -64,3 +64,7 @@ Why: the newsletter has no outside subscribers (Netlify: 3 signups since Sept, a
 - X: add "Sunday email: newsociety.netlify.app/links" only if it fits; never cut the question to make room.
 - The pinned vote comment stays the vote line; no CTA there.
 - Track it: in the weekly review, note the Netlify "newsletter" form submission_count (Netlify MCP get-forms-for-project; 3 on Dec 20).
+
+## 11. Posting guards (Dec 21)
+- X reply: wait in a loop until `[data-testid=tweetTextarea_0]` exists and has focus BEFORE typing. If it isn't there, typed text fires X keyboard shortcuts (n opens a new post, l/t/b/u act on posts). Before clicking Reply, check the draft's innerText.trim() === the exact intended text; never "fix" a draft with ctrl+a Delete. Reload the page and retype instead.
+- TikTok comments: always open a fresh tab, click the Comments button, hook `/comment/publish/`, type, click Post, and confirm "Comment sent successfully". Status 7 on send means pending review; it flipped to 1 (visible) within a few minutes on Dec 21. Status 2 likely means limited visibility.
