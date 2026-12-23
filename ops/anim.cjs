@@ -36,7 +36,7 @@ const html = `<!doctype html><html><head><meta charset="utf-8"><style>:root{--w:
 <h1 style="font-size:${SZ}px"><span class="anim" style="display:inline-block" data-a="up" data-s="-0.25">${line1}</span>${em ? `<em class="anim" style="display:inline-block" data-a="pop" data-s="0.05"><em>${em.replace('</em>', '')}</em></em>` : ''}</h1>
 <div class="list">${cfg.rows.map((r, i) => `<div class="row anim" data-a="left" data-s="${0.15 + i * 0.2}"><div class="bar anim" data-a="bar" data-s="${0.15 + i * 0.2}"></div><div class="n">${cfg.nums ? cfg.nums[i] : i + 1}</div><div class="t">${r[0]}<small>${r[1]}</small></div><div class="k anim" data-a="pop" data-s="${0.3 + i * 0.2}">${r[2]}</div></div>`).join('')}</div>
 <div class="q anim" data-a="q" data-s="${0.45 + cfg.rows.length * 0.2}">${cfg.q}</div>
-<div class="cta anim" data-a="up" data-s="5.2">Follow for a new debate every night<small>sports · anime · pop culture · NY/NJ</small></div>
+${cfg.cta === false ? '' : `<div class="cta anim" data-a="up" data-s="5.2">${cfg.cta || 'Follow for a new debate every night<small>sports · anime · pop culture · NY/NJ</small>'}</div>`}
 <div class="foot anim" data-a="fade" data-s="${0.6 + cfg.rows.length * 0.2}"><b>NewSociety</b><span>${cfg.foot}</span></div>
 </div>
 <script>
