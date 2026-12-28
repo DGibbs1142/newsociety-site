@@ -47,6 +47,7 @@ Write rows with the ArtifactData tool, url https://claude.ai/artifact/U55DU2oGtc
 Site signups and deploy status load live from Netlify on the dashboard; nothing to write.
 
 ## 7. Website "Tonight's debate" (PR #71, live once Danny merges + deploys)
+**EVERY debate, every time (Dec 28):** right after posting, update debates.json on the `debates` branch (latest = this debate, posted = today ET). #12-#14 were skipped, so the website box went stale on Dec 22 and hid itself. Instagram link: use the reel's shortcode URL when known; for Windsor posts (numeric media id) use https://www.instagram.com/thenewsocietyhq/.
 After every new debate post AND every results card, update debates.json on the `debates` branch of DGibbs1142/newsociety-site (clone at /home/claude/newsociety-site; `git fetch origin debates && git checkout debates`, edit, commit with the session attribution lines, `git push origin debates`). Never touch main for this and never deploy for it.
 - latest = {series:"Nightly Debate #N", pillar, title, question, vote:"Drop a 🔥 or 🧊 in the comments", posted:"YYYY-MM-DD", links:{tiktok, instagram, youtube, x}} with the real post URLs (https only).
 - results = newest first, max 5: {series, title, summary:"Bears 4–1"} — same honest raw counts as the results card.
