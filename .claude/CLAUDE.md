@@ -136,6 +136,15 @@ Owner: Daniel. Live site: https://newsociety.netlify.app (Netlify site id
   Archived in PR "Archive Issue 11". A scheduled reminder now fires each Saturday afternoon to
   write the next issue. Next: Issue 12 = Sunday Dec 27.
 
+## Issue 12 missed (Dec 27, 2026)
+- The Saturday routine (trig_011k6UUwpXy5LaQ4XUR7ByKZ, fresh session per run) wrote Issue 12 on Dec 26
+  but could not push: fresh routine sessions have no write access to this repo. Nothing sent Dec 27.
+  Fix Dec 28: that routine is disabled; trig_01K7rP6GssQD2RMX7GQNcuYR fires Saturdays 1:37 PM ET
+  into THIS long-running session (which can push). Next issue = Issue 12, Sunday Jan 3, 2027.
+- debates.json had stalled at #11 (Dec 22) while #12-#14 posted, so the homepage block hid itself.
+  Updated to #14 Dec 28. The posting session must keep doing PLAYBOOK §7 after every debate.
+- Onboarding tip now shows only on pages with story cards (it covered Share on story pages).
+
 ## Things to know
 - Analytics: the Cloudflare Web Analytics beacon is on every page. Private
   dashboard: dash.cloudflare.com → Analytics & Logs → Web Analytics. Netlify

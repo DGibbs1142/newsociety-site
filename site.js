@@ -193,8 +193,14 @@ function initOnboardingTip(){
   // bottom of the screen on phones until tapped. It now counts as seen the
   // moment it appears, closes itself after 8 seconds (unless the visitor is
   // pointing at or focused on it), and has a small close button.
+  // Only on pages that have story cards with a star to tap. On a story page,
+  // an issue page or /links (where most visitors from social land) the hint
+  // pointed at stars that aren't there and sat over the Share button on
+  // phones. It isn't marked seen there, so it still shows on the first page
+  // with cards.
   setTimeout(() => {
     if(!document.querySelector('.nav-search input')) return;
+    if(!document.querySelector('.save-btn')) return;
     const tip = document.createElement('div');
     tip.className = 'onboarding-tip';
     tip.setAttribute('role', 'status');
